@@ -34,6 +34,7 @@ export interface ProductPageProps {
   }[];
   faqs: FaqItem[];
   productTypeParam: string;
+  image?: string;
 }
 
 export function ProductPageTemplate({
@@ -51,59 +52,86 @@ export function ProductPageTemplate({
   eligibilityCriteria,
   requiredDocuments,
   faqs,
-  productTypeParam
+  productTypeParam,
+  image
 }: ProductPageProps) {
   return (
     <div className="flex flex-col">
       {/* Product Hero */}
-      <section className="bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 text-white pt-14 pb-20 sm:pt-20 sm:pb-28 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 text-white pt-12 pb-16 sm:pt-20 sm:pb-24 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-500/20 text-accent-400 text-xs font-semibold mb-4 border border-accent-500/30">
-              <CheckCircle2 className="w-3.5 h-3.5" /> {badge}
-            </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              {heroHeadline}
-            </h1>
-            <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
-              {heroSubheadline}
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-500/20 text-accent-400 text-xs font-semibold mb-4 border border-accent-500/30">
+                <CheckCircle2 className="w-3.5 h-3.5" /> {badge}
+              </div>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                {heroHeadline}
+              </h1>
+              <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+                {heroSubheadline}
+              </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Link
-                href={`/apply?product=${productTypeParam}`}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white font-bold text-sm shadow-xl shadow-accent-600/30 transition-all hover:-translate-y-0.5"
-              >
-                <span>Apply for {title}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href="#calculator"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/20 transition-all"
-              >
-                <span>Calculate Monthly EMI</span>
-              </a>
+              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <Link
+                  href={`/apply?product=${productTypeParam}`}
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white font-bold text-sm shadow-xl shadow-accent-600/30 transition-all hover:-translate-y-0.5"
+                >
+                  <span>Apply for {title}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href="#calculator"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/20 transition-all"
+                >
+                  <span>Calculate Monthly EMI</span>
+                </a>
+              </div>
+
+              {/* Quick Metrics Bar */}
+              <div className="mt-8 pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div>
+                  <span className="block text-[11px] text-slate-400">Available Limits</span>
+                  <span className="text-base sm:text-lg font-bold text-white">{loanRange}</span>
+                </div>
+                <div>
+                  <span className="block text-[11px] text-slate-400">Indicative Rate</span>
+                  <span className="text-base sm:text-lg font-bold text-accent-400">{indicativeRoi}</span>
+                </div>
+                <div>
+                  <span className="block text-[11px] text-slate-400">Flexible Tenure</span>
+                  <span className="text-base sm:text-lg font-bold text-white">{tenureRange}</span>
+                </div>
+                <div>
+                  <span className="block text-[11px] text-slate-400">Est. Turnaround</span>
+                  <span className="text-base sm:text-lg font-bold text-white">{processingTime}</span>
+                </div>
+              </div>
             </div>
 
-            {/* Quick Metrics Bar */}
-            <div className="mt-10 pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-6">
-              <div>
-                <span className="block text-xs text-slate-400">Available Limits</span>
-                <span className="text-lg sm:text-xl font-bold text-white">{loanRange}</span>
+            {/* Right Hero Image */}
+            {image && (
+              <div className="lg:col-span-5 relative">
+                <div className="rounded-3xl overflow-hidden border border-white/20 shadow-2xl relative">
+                  <img
+                    src={image}
+                    alt={title}
+                    className="w-full h-64 sm:h-80 object-cover object-center brightness-90"
+                    loading="eager"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-950/70 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute bottom-4 left-4 right-4 bg-brand-950/80 backdrop-blur-md border border-white/15 p-3 rounded-2xl text-xs flex items-center justify-between">
+                    <div>
+                      <span className="font-bold text-white block">{title}</span>
+                      <span className="text-[10px] text-slate-300">Facilitated Across Bihar</span>
+                    </div>
+                    <span className="text-xs font-bold text-accent-400 bg-accent-500/20 px-2.5 py-1 rounded-lg">
+                      {loanRange}
+                    </span>
+                  </div>
+                </div>
               </div>
-              <div>
-                <span className="block text-xs text-slate-400">Indicative Rate</span>
-                <span className="text-lg sm:text-xl font-bold text-accent-400">{indicativeRoi}</span>
-              </div>
-              <div>
-                <span className="block text-xs text-slate-400">Flexible Tenure</span>
-                <span className="text-lg sm:text-xl font-bold text-white">{tenureRange}</span>
-              </div>
-              <div>
-                <span className="block text-xs text-slate-400">Est. Turnaround</span>
-                <span className="text-lg sm:text-xl font-bold text-white">{processingTime}</span>
-              </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
@@ -258,7 +286,7 @@ export function ProductPageTemplate({
               Estimate Your Monthly EMI
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-slate-600">
-              Calculate projected monthly repayments for {title} options between ₹10 Lakh and ₹50 Lakh.
+              Calculate projected monthly repayments for {title} options between ₹10 Lakh and ₹1 Crore.
             </p>
           </div>
           <EmiCalculator initialAmount={2500000} initialRate={13.0} initialTenure={36} />

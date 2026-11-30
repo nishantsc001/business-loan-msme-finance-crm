@@ -343,6 +343,17 @@
   ],
   "employees": [
     {
+      "id": "EMP-000",
+      "name": "Gopikant Jha",
+      "email": "goikant77@gmail.com",
+      "phone": "+91 99346 29880",
+      "role": "super_admin",
+      "isActive": true,
+      "department": "Executive Management & Operations",
+      "assignedLeadsCount": 20,
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    {
       "id": "EMP-001",
       "name": "Sunil Verma",
       "email": "admin@pragatifinance.in",
@@ -575,17 +586,17 @@
       "id": "BLOG-001",
       "slug": "business-loans-in-bihar-complete-guide",
       "title": "Business Loans in Bihar: Complete Guide for MSMEs & Traders (2026)",
-      "summary": "Discover how small business owners, rice mills, and manufacturers in Bihar can access business funding from ₹10 lakh to ₹50 lakh through authorized banking channels.",
+      "summary": "Discover how small business owners, rice mills, and manufacturers in Bihar can access business funding from ₹10 lakh to ₹1 Crore through authorized banking channels.",
       "category": "MSME Finance Guide",
       "author": "Pragati Research Team",
-      "coverImage": "/images/blog/bihar-business.jpg",
+      "coverImage": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80",
       "seoTitle": "Business Loans in Bihar (₹10L to ₹50L) - Eligibility, Documents & Guide",
       "seoDescription": "Comprehensive guide to securing business loans and MSME credit across Bihar including Patna, Gaya, Muzaffarpur, and Bhagalpur.",
       "readTimeMinutes": 6,
       "published": true,
       "publishedAt": "2026-11-15T09:00:00Z",
       "updatedAt": "2026-11-15T09:00:00Z",
-      "content": "\n### The Changing Landscape of Enterprise Finance in Bihar\n\nOver the past five years, Bihar's commercial economy has witnessed remarkable diversification. From the established agro-milling and trading corridors of Gaya, Rohtas, and Purnia to dynamic industrial pockets in Hajipur, Muzaffarpur, and Bihta, entrepreneurship is thriving. However, timely access to institutional credit remains the single most critical lever for scalable business growth.\n\nAs a dedicated business loan facilitation partner (DSA) headquartered in Gaya, our primary objective is to help commercial enterprises navigate institutional underwriting norms across multiple associated Banks and NBFCs.\n\n### Key Business Financing Avenues Available in Bihar\n\n1. **Unsecured Business Loans (₹10 Lakh to ₹40 Lakh):**\n   Tailored for retail and wholesale businesses demonstrating consistent monthly bank credits without pledging physical land or property collateral.\n\n2. **Secured Business Loans & Working Capital Facilities (₹15 Lakh to ₹50 Lakh+):**\n   Designed for manufacturing units, cold chains, and industrial processors with registered property assets seeking lower interest outlays.\n\n3. **Priority Sector MSME Loans:**\n   Specially structured programs aligned with government priority sector lending definitions for enterprises registered with Udyam.\n\n### Typical Lender Underwriting Criteria in Bihar\n\n- **Operating Vintage:** Most institutional lenders look for a minimum of 2 to 3 years in uninterrupted commercial activity.\n- **Banking Healthy Ratios:** Average Bank Balance (ABB), inward clearing return count (preferably zero), and monthly credit summation matching reported GST turnover.\n- **Credit Bureau Score:** CIBIL TransUnion score of 700+ significantly accelerates term sanctions.\n    "
+      "content": "\n### The Changing Landscape of Enterprise Finance in Bihar\n\nOver the past five years, Bihar's commercial economy has witnessed remarkable diversification. From the established agro-milling and trading corridors of Gaya, Rohtas, and Purnia to dynamic industrial pockets in Hajipur, Muzaffarpur, and Bihta, entrepreneurship is thriving. However, timely access to institutional credit remains the single most critical lever for scalable business growth.\n\nAs a dedicated business loan facilitation partner (DSA) headquartered in Gaya, our primary objective is to help commercial enterprises navigate institutional underwriting norms across multiple associated Banks and NBFCs.\n\n### Key Business Financing Avenues Available in Bihar\n\n1. **Unsecured Business Loans (₹10 Lakh to ₹40 Lakh):**\n   Tailored for retail and wholesale businesses demonstrating consistent monthly bank credits without pledging physical land or property collateral.\n\n2. **Secured Business Loans & Working Capital Facilities (₹15 Lakh to ₹1 Crore+):**\n   Designed for manufacturing units, cold chains, and industrial processors with registered property assets seeking lower interest outlays.\n\n3. **Priority Sector MSME Loans:**\n   Specially structured programs aligned with government priority sector lending definitions for enterprises registered with Udyam.\n\n### Typical Lender Underwriting Criteria in Bihar\n\n- **Operating Vintage:** Most institutional lenders look for a minimum of 2 to 3 years in uninterrupted commercial activity.\n- **Banking Healthy Ratios:** Average Bank Balance (ABB), inward clearing return count (preferably zero), and monthly credit summation matching reported GST turnover.\n- **Credit Bureau Score:** CIBIL TransUnion score of 700+ significantly accelerates term sanctions.\n    "
     },
     {
       "id": "BLOG-002",
@@ -594,14 +605,14 @@
       "summary": "A practical, step-by-step checklist of financial statements, GST returns, and registration certificates required when applying for business finance.",
       "category": "Documentation & Process",
       "author": "Pooja Kumari, Credit Lead",
-      "coverImage": "/images/blog/documents-guide.jpg",
+      "coverImage": "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=800&q=80",
       "seoTitle": "MSME Loan Eligibility Criteria & Required Documents in Bihar",
       "seoDescription": "Find out the exact documentation checklist required by institutional lenders for business loans between ₹10L and ₹50L in Bihar.",
       "readTimeMinutes": 5,
       "published": true,
       "publishedAt": "2026-11-20T10:00:00Z",
       "updatedAt": "2026-11-20T10:00:00Z",
-      "content": "\n### Preparing an Audit-Ready Business Loan File\n\nWhen an enterprise in Gaya or Patna approaches a bank or NBFC for a business loan between ₹10 lakh and ₹50 lakh, the speed of approval depends directly on file completeness. Financial institutions in India operate under strict regulatory underwriting standards.\n\n### The 4 Pillars of Lender Evaluation\n\n1. **KYC & Statutory Identity:** PAN cards of all promoters/directors, Udyam Registration, and active GST registration certificate.\n2. **Cash Flow & Banking Track Record:** 12 consecutive months of official current account statements from your primary transacting bank.\n3. **Financial Solvency Proof:** 2 to 3 years of Income Tax Returns (ITR) accompanied by complete computation sheets, Profit & Loss statements, and Balance Sheets.\n4. **Physical Verification:** Verification of operating commercial premises and residential address within Bihar.\n\n### Common Documentation Pitfalls to Avoid\n\n- **Discrepancy between GST Turnover and Banking Credits:** Ensure monthly GSTR-3B filings correspond with actual bank deposits.\n- **Unexplained Cheque Bounces:** Technical or financial bounces in the last 6 months must be explained with proper bank vouchers.\n    "
+      "content": "\n### Preparing an Audit-Ready Business Loan File\n\nWhen an enterprise in Gaya or Patna approaches a bank or NBFC for a business loan between ₹10 lakh and ₹1 Crore, the speed of approval depends directly on file completeness. Financial institutions in India operate under strict regulatory underwriting standards.\n\n### The 4 Pillars of Lender Evaluation\n\n1. **KYC & Statutory Identity:** PAN cards of all promoters/directors, Udyam Registration, and active GST registration certificate.\n2. **Cash Flow & Banking Track Record:** 12 consecutive months of official current account statements from your primary transacting bank.\n3. **Financial Solvency Proof:** 2 to 3 years of Income Tax Returns (ITR) accompanied by complete computation sheets, Profit & Loss statements, and Balance Sheets.\n4. **Physical Verification:** Verification of operating commercial premises and residential address within Bihar.\n\n### Common Documentation Pitfalls to Avoid\n\n- **Discrepancy between GST Turnover and Banking Credits:** Ensure monthly GSTR-3B filings correspond with actual bank deposits.\n- **Unexplained Cheque Bounces:** Technical or financial bounces in the last 6 months must be explained with proper bank vouchers.\n    "
     },
     {
       "id": "BLOG-003",
@@ -610,14 +621,14 @@
       "summary": "Compare tenure, interest rates, collateral obligations, and processing timelines to choose the optimal financing route for your enterprise.",
       "category": "Financial Planning",
       "author": "Sunil Verma, Director",
-      "coverImage": "/images/blog/lap-vs-unsecured.jpg",
+      "coverImage": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
       "seoTitle": "Business Loan vs Loan Against Property (LAP) in Bihar - Detailed Comparison",
       "seoDescription": "Detailed comparison between unsecured business loans and loan against property (LAP) in terms of EMI, interest rate, and tenure.",
       "readTimeMinutes": 7,
       "published": true,
       "publishedAt": "2026-11-25T11:00:00Z",
       "updatedAt": "2026-11-25T11:00:00Z",
-      "content": "\n### Strategic Capital Allocation for Growing Enterprises\n\nEvery business owner confronts the dilemma: Should you take an unsecured business loan with faster sanction or pledge commercial/residential property for a Loan Against Property (LAP)?\n\n### Comparative Summary\n\n| Parameter | Unsecured Business Loan | Loan Against Property (LAP) |\n|---|---|---|\n| **Collateral Required** | None | Residential / Commercial / Industrial Property |\n| **Loan Amount Range** | ₹10 Lakh to ₹40 Lakh | ₹15 Lakh to ₹50 Lakh+ |\n| **Typical Repayment Tenure** | 12 to 48 Months | 36 to 120 Months |\n| **Indicative Interest Range** | 13.5% to 19.5% p.a. | 9.99% to 14.0% p.a. |\n| **Processing Turnaround** | 3 to 7 working days | 10 to 18 working days (legal & technical) |\n| **Ideal Use Case** | Urgent inventory, seasonal peaks | Machinery purchase, factory expansion, debt consolidation |\n\n### Recommendation for Bihar Business Owners\n\nIf your business requires rapid liquidity to capitalise on immediate wholesale inventory or trade contracts, an unsecured loan avoids property title verifications. However, if you are purchasing expensive manufacturing machinery or constructing godowns, LAP provides significantly lower monthly EMI burdens.\n    "
+      "content": "\n### Strategic Capital Allocation for Growing Enterprises\n\nEvery business owner confronts the dilemma: Should you take an unsecured business loan with faster sanction or pledge commercial/residential property for a Loan Against Property (LAP)?\n\n### Comparative Summary\n\n| Parameter | Unsecured Business Loan | Loan Against Property (LAP) |\n|---|---|---|\n| **Collateral Required** | None | Residential / Commercial / Industrial Property |\n| **Loan Amount Range** | ₹10 Lakh to ₹40 Lakh | ₹15 Lakh to ₹1 Crore+ |\n| **Typical Repayment Tenure** | 12 to 48 Months | 36 to 120 Months |\n| **Indicative Interest Range** | 13.5% to 19.5% p.a. | 9.99% to 14.0% p.a. |\n| **Processing Turnaround** | 3 to 7 working days | 10 to 18 working days (legal & technical) |\n| **Ideal Use Case** | Urgent inventory, seasonal peaks | Machinery purchase, factory expansion, debt consolidation |\n\n### Recommendation for Bihar Business Owners\n\nIf your business requires rapid liquidity to capitalise on immediate wholesale inventory or trade contracts, an unsecured loan avoids property title verifications. However, if you are purchasing expensive manufacturing machinery or constructing godowns, LAP provides significantly lower monthly EMI burdens.\n    "
     }
   ],
   "testimonials": [
@@ -657,13 +668,13 @@
     "city": "Gaya",
     "state": "Bihar",
     "pincode": "823001",
-    "primaryPhone": "+91 631 222 4589",
+    "primaryPhone": "+91 99346 29880",
     "alternatePhone": "1800 890 4589",
-    "whatsappNumber": "+91 94312 87654",
-    "supportEmail": "support@pragatifinance.in",
-    "grievanceOfficerName": "Rajesh Kumar Sinha",
-    "grievanceOfficerEmail": "grievance@pragatifinance.in",
-    "grievanceOfficerPhone": "+91 631 222 4590",
+    "whatsappNumber": "+91 99346 29880",
+    "supportEmail": "goikant77@gmail.com",
+    "grievanceOfficerName": "Gopikant Jha",
+    "grievanceOfficerEmail": "goikant77@gmail.com",
+    "grievanceOfficerPhone": "+91 99346 29880",
     "workingHours": "Monday to Saturday: 9:30 AM to 6:30 PM (IST)",
     "whatsappApi": {
       "enabled": false,

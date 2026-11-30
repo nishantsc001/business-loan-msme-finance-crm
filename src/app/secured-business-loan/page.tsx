@@ -4,8 +4,8 @@ import { ProductPageTemplate } from '@/components/ProductPageTemplate';
 import { COMPANY_CONFIG } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: `Secured Business Loan in Bihar | ${COMPANY_CONFIG.name}`,
-  description: `Access high-value secured business loans up to ₹50 Lakh+ with lower interest rates and extended tenures for manufacturers, mills, and enterprises in Bihar.`,
+  title: `Secured Business Loan in Bihar (Upto ₹1 Crore) | ${COMPANY_CONFIG.name}`,
+  description: `Access high-value secured business loans up to ₹1 Crore with lower interest rates and extended tenures for manufacturers, mills, and enterprises in Bihar.`,
 };
 
 export default function SecuredBusinessLoanPage() {
@@ -13,13 +13,14 @@ export default function SecuredBusinessLoanPage() {
     <ProductPageTemplate
       title="Secured Business Loan"
       badge="Lower ROI & Higher Quantum"
-      heroHeadline="Secured Business Financing from ₹15 Lakh to ₹50 Lakh+"
+      heroHeadline="Secured Business Financing from ₹15 Lakh to ₹1 Crore"
       heroSubheadline="Leverage commercial, residential, or industrial assets to secure long-term capital at competitive interest rates for plant expansion, machinery setup, and enterprise scale."
-      loanRange="₹15 Lakh to ₹50 Lakh+"
+      loanRange="₹15 Lakh to ₹1 Crore"
       indicativeRoi="Starting 10.75% p.a.*"
       tenureRange="24 to 84 Months"
       processingTime="10 to 14 Working Days"
       productTypeParam="secured_business_loan"
+      image="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80"
       productExplanation={[
         "Secured business loans provide enterprises with substantially larger funding limits and lower interest rates by offering asset backing. In Bihar's manufacturing and agro-processing sectors—such as the flour and rice mills of Rohtas and Gaya or the cold storages of Nalanda—collateralized facilities are the gold standard for sustainable growth.",
         "Our team coordinates the legal documentation, valuation vetting, and lender compliance to ensure your property collateral qualifies smoothly with public and private partner banks."

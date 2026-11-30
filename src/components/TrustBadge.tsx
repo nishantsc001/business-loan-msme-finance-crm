@@ -18,19 +18,21 @@ export function TrustBadge({ variant = 'banner' }: { variant?: 'banner' | 'card'
   }
 
   return (
-    <div className="bg-brand-950 text-slate-300 text-xs py-2 px-4 border-b border-brand-900">
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 bg-accent-500/20 text-accent-400 px-2 py-0.5 rounded-full font-medium text-[11px]">
+    <div className="bg-brand-950 text-slate-300 text-xs py-2 px-3 sm:px-4 border-b border-brand-900">
+      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2 text-center sm:text-left">
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2">
+          <span className="inline-flex items-center gap-1 bg-accent-500/20 text-accent-400 px-2 py-0.5 rounded-full font-semibold text-[10px] sm:text-[11px]">
             <CheckCircle2 className="w-3 h-3" /> Loan Facilitator (DSA)
           </span>
-          <span className="hidden sm:inline text-slate-400">|</span>
-          <span className="text-slate-300 font-medium">Headquartered in Gaya • Serving All 38 Districts of Bihar</span>
+          <span className="hidden sm:inline text-slate-500">|</span>
+          <span className="text-slate-200 font-medium text-[11px] sm:text-xs">
+            Gaya Headquarters • Serving All 38 Districts of Bihar
+          </span>
         </div>
-        <div className="flex items-center gap-4 text-slate-400 text-[11px]">
-          <span>Zero Upfront Advisory Fee</span>
+        <div className="flex items-center justify-center gap-2 sm:gap-4 text-slate-400 text-[10px] sm:text-[11px]">
+          <span>Funds Upto ₹1 Crore</span>
           <span>•</span>
-          <span>Associated with RBI-Regulated Banks & NBFCs</span>
+          <span>Zero Upfront Advisory Fee</span>
         </div>
       </div>
     </div>

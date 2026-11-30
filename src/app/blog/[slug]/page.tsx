@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="mt-14 p-8 rounded-3xl bg-brand-900 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
           <div>
             <h3 className="text-lg font-bold text-white">Need Business Funding in Bihar?</h3>
-            <p className="text-xs text-slate-300 mt-1">Explore loan options from ₹10 Lakh to ₹50 Lakh with associated institutional lenders.</p>
+            <p className="text-xs text-slate-300 mt-1">Explore loan options from ₹10 Lakh to ₹1 Crore with associated institutional lenders.</p>
           </div>
           <Link
             href="/apply"

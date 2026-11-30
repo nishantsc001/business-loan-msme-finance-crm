@@ -8,7 +8,7 @@ import { COMPANY_CONFIG } from '@/lib/config';
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('admin@pragatifinance.in');
+  const [email, setEmail] = useState('goikant77@gmail.com');
   const [password, setPassword] = useState('admin123');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -107,8 +107,8 @@ export default function AdminLoginPage() {
 
             {/* Quick Demo Credentials Assistant */}
             <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-600 space-y-1">
-              <span className="font-semibold text-brand-900 block">Default Staff Credentials:</span>
-              <p>Email: <code className="text-brand-900 font-mono">admin@pragatifinance.in</code> (Super Admin)</p>
+              <span className="font-semibold text-brand-900 block">Staff Portal Login Credentials:</span>
+              <p>Officer: <strong>Gopikant Jha</strong> (<code className="text-brand-900 font-mono">goikant77@gmail.com</code>)</p>
               <p>Alt: <code className="text-brand-900 font-mono">pooja@pragatifinance.in</code> (Sales Manager)</p>
               <p>Password: <code className="text-brand-900 font-mono">admin123</code></p>
             </div>

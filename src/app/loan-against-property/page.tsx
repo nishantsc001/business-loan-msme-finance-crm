@@ -4,8 +4,8 @@ import { ProductPageTemplate } from '@/components/ProductPageTemplate';
 import { COMPANY_CONFIG } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: `Loan Against Property (LAP) in Bihar | Lowest EMI | ${COMPANY_CONFIG.name}`,
-  description: `Unlock high value commercial funding from ₹15 Lakh to ₹50 Lakh+ against residential or commercial property in Bihar with 10-year tenures and lowest monthly EMIs.`,
+  title: `Loan Against Property (LAP) in Bihar (Upto ₹1 Crore) | Lowest EMI | ${COMPANY_CONFIG.name}`,
+  description: `Unlock high value commercial funding from ₹15 Lakh to ₹1 Crore against residential or commercial property in Bihar with 10-year tenures and lowest monthly EMIs.`,
 };
 
 export default function LoanAgainstPropertyPage() {
@@ -13,13 +13,14 @@ export default function LoanAgainstPropertyPage() {
     <ProductPageTemplate
       title="Loan Against Property (LAP)"
       badge="Extended 10-Year Tenure"
-      heroHeadline="Loan Against Property (LAP) from ₹15 Lakh to ₹50 Lakh+"
+      heroHeadline="Loan Against Property (LAP) from ₹15 Lakh to ₹1 Crore"
       heroSubheadline="Unlock the hidden commercial liquidity in your residential house, commercial showroom, or godown in Bihar with repayment tenures up to 10 years and lowest monthly EMIs."
-      loanRange="₹15 Lakh to ₹50 Lakh+"
+      loanRange="₹15 Lakh to ₹1 Crore"
       indicativeRoi="Starting 9.99% p.a.*"
       tenureRange="36 to 120 Months"
       processingTime="10 to 18 Working Days"
       productTypeParam="loan_against_property"
+      image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
       productExplanation={[
         "Loan Against Property (LAP) is one of the most cost-effective borrowing instruments for entrepreneurs. By pledging an owned, clear-title residential or commercial property with an institutional lender, you secure substantial capital while retaining full continuous possession and business use of the asset.",
         "Because the loan is secured by prime real estate, lending institutions offer their most attractive interest rates and tenures stretching up to 10 years (120 months). This translates to drastically lower monthly instalments compared to short-term unsecured borrowings."

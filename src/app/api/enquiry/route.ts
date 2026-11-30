@@ -25,8 +25,8 @@ export async function POST(req: NextRequest) {
 
     // 3. Validate Loan Amount
     const amount = Number(body.requiredAmountLakhs);
-    if (!amount || amount < 10 || amount > 50) {
-      return NextResponse.json({ error: 'Loan amount must be between ₹10 Lakh and ₹50 Lakh.' }, { status: 400 });
+    if (!amount || amount < 10 || amount > 100) {
+      return NextResponse.json({ error: 'Loan amount must be between ₹10 Lakh and ₹1 Crore.' }, { status: 400 });
     }
 
     // 4. Validate Consent

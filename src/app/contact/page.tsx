@@ -120,7 +120,7 @@ export default function ContactPage() {
                 Apply Online or Request a Callback
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mb-8 leading-relaxed">
-                If you are looking for business funding from ₹10 Lakh to ₹50 Lakh, we recommend completing our structured 5-step application to capture your turnover and banking profile accurately.
+                If you are looking for business funding from ₹10 Lakh to ₹1 Crore, we recommend completing our structured 5-step application to capture your turnover and banking profile accurately.
               </p>
 
               <div className="p-6 bg-white rounded-2xl border border-slate-200 mb-8 space-y-4">

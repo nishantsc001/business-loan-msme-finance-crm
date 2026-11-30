@@ -4,8 +4,8 @@ import { ProductPageTemplate } from '@/components/ProductPageTemplate';
 import { COMPANY_CONFIG } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: `MSME Business Loans in Bihar (₹10L - ₹50L) | ${COMPANY_CONFIG.name}`,
-  description: `Facilitating MSME loans from ₹10 lakh to ₹50 lakh for Udyam-registered enterprises, small manufacturing units, and service businesses across Bihar.`,
+  title: `MSME Business Loans in Bihar (₹10L - ₹1 Crore) | ${COMPANY_CONFIG.name}`,
+  description: `Facilitating MSME loans from ₹10 lakh to ₹1 Crore for Udyam-registered enterprises, small manufacturing units, and service businesses across Bihar.`,
 };
 
 export default function MsmeLoanPage() {
@@ -13,13 +13,14 @@ export default function MsmeLoanPage() {
     <ProductPageTemplate
       title="MSME Business Loan"
       badge="Priority Sector Credit Support"
-      heroHeadline="MSME Business Financing from ₹10 Lakh to ₹50 Lakh"
+      heroHeadline="MSME Business Financing from ₹10 Lakh to ₹1 Crore"
       heroSubheadline="Specialized credit solutions for Udyam-registered micro, small, and medium enterprises in Bihar. Leverage priority sector lending norms for competitive working capital and machinery loans."
-      loanRange="₹10 Lakh to ₹50 Lakh"
+      loanRange="₹10 Lakh to ₹1 Crore"
       indicativeRoi="Starting 11.25% p.a.*"
       tenureRange="12 to 60 Months"
       processingTime="5 to 8 Working Days"
       productTypeParam="msme_loan"
+      image="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80"
       productExplanation={[
         "The micro, small, and medium enterprise (MSME) sector is the backbone of Bihar's economic resilience. From handloom clusters in Bhagalpur to food packaging in Hajipur, local manufacturing and service enterprises drive local employment.",
         "Under Reserve Bank of India (RBI) priority sector guidelines, institutional banks are mandated to allocate dedicated credit quotas to qualified MSMEs. Our team in Gaya helps you align your Udyam registration, GST files, and project reports so institutional lenders can quickly review your priority credit eligibility."

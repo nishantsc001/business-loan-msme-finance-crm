@@ -29,7 +29,7 @@ export function EmiCalculator({ initialAmount = 2500000, initialRate = 13.5, ini
           <div>
             <div className="flex items-center justify-between mb-3">
               <label className="text-sm font-bold text-brand-900">
-                Loan Requirement Amount (₹10L - ₹50L)
+                Loan Requirement Amount (₹10L - ₹1 Crore)
               </label>
               <span className="text-lg font-extrabold text-brand-900 bg-brand-50 px-3 py-1 rounded-xl border border-brand-100">
                 {formatIndianCurrency(amount)}
@@ -38,7 +38,7 @@ export function EmiCalculator({ initialAmount = 2500000, initialRate = 13.5, ini
             <input
               type="range"
               min={1000000}
-              max={5000000}
+              max={10000000}
               step={100000}
               value={amount}
               onChange={(e) => setAmount(Number(e.target.value))}
@@ -46,8 +46,8 @@ export function EmiCalculator({ initialAmount = 2500000, initialRate = 13.5, ini
             />
             <div className="flex justify-between text-xs text-slate-600 mt-2 font-medium">
               <span>₹10 Lakh</span>
-              <span>₹25 Lakh</span>
               <span>₹50 Lakh</span>
+              <span>₹1 Crore</span>
             </div>
           </div>
 

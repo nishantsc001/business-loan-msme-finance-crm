@@ -17,7 +17,7 @@ import { COMPANY_CONFIG } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: `About Us | ${COMPANY_CONFIG.name} - Bihar's Business Loan Facilitator`,
-  description: `Learn about ${COMPANY_CONFIG.name}, headquartered in Gaya, Bihar. An authorized Direct Selling Agent (DSA) facilitating commercial business loans from ₹10L to ₹50L.`,
+  description: `Learn about ${COMPANY_CONFIG.name}, headquartered in Gaya, Bihar. An authorized Direct Selling Agent (DSA) facilitating commercial business loans from ₹10L to ₹1 Crore.`,
 };
 
 export default function AboutUsPage() {
@@ -126,6 +126,46 @@ export default function AboutUsPage() {
                   <span>Apply for Loan Evaluation</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Leadership Section */}
+      <section className="py-16 bg-white border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-3 py-1 rounded-full border border-accent-100">
+              Key Leadership & Grievance
+            </span>
+            <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-tight">
+              Experienced Financial Leadership
+            </h2>
+            <p className="mt-2 text-xs sm:text-sm text-slate-600">
+              Dedicated credit professionals guiding Bihar entrepreneurs through institutional loan options and file structuring.
+            </p>
+          </div>
+
+          <div className="max-w-2xl mx-auto bg-slate-50 rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center gap-6">
+            <div className="w-24 h-24 rounded-2xl bg-brand-900 text-white flex items-center justify-center font-extrabold text-2xl shadow-lg shrink-0 border-2 border-accent-500">
+              GJ
+            </div>
+            <div className="space-y-2 text-center sm:text-left">
+              <h3 className="text-xl font-bold text-brand-900">Gopikant Jha</h3>
+              <p className="text-xs font-semibold text-accent-700 uppercase tracking-wider">
+                Principal Director & Grievance Redressal Officer
+              </p>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Over 15+ years of extensive financial advisory and credit facilitation experience across Bihar’s commercial corridors, agro-processing clusters, and wholesale distribution networks.
+              </p>
+              <div className="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs font-medium text-slate-700">
+                <a href="tel:+919934629880" className="flex items-center gap-1.5 hover:text-accent-700 transition-colors">
+                  <Phone className="w-3.5 h-3.5 text-accent-600" /> +91 99346 29880
+                </a>
+                <a href="mailto:goikant77@gmail.com" className="flex items-center gap-1.5 hover:text-accent-700 transition-colors">
+                  <Mail className="w-3.5 h-3.5 text-accent-600" /> goikant77@gmail.com
+                </a>
               </div>
             </div>
           </div>

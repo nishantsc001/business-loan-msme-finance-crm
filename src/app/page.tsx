@@ -43,7 +43,7 @@ const HOME_FAQS: FaqItem[] = [
   },
   {
     question: "What is the minimum and maximum loan amount facilitated?",
-    answer: "We facilitate commercial business financing ranging from ₹10 Lakh up to ₹50 Lakh (with higher limits available on structured Loan Against Property facilities depending on collateral valuation and cash flow)."
+    answer: "We facilitate commercial business financing ranging from ₹10 Lakh up to ₹1 Crore (with higher limits available on structured Loan Against Property and manufacturing facilities depending on collateral valuation and cash flow)."
   },
   {
     question: "What documents are generally required?",
@@ -70,65 +70,100 @@ export default async function HomePage() {
   return (
     <div className="flex flex-col">
       {/* SECTION B – HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 text-white pt-16 pb-20 sm:pt-24 sm:pb-32">
+      <section className="relative overflow-hidden bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 text-white pt-14 pb-16 sm:pt-20 sm:pb-28">
         {/* Subtle decorative glow circles */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-accent-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-10 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-2xl pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            {/* Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-slate-200 mb-6">
-              <span className="w-2 h-2 rounded-full bg-accent-400 animate-pulse" />
-              <span>Direct Selling Agent (DSA) • Headquarters: Gaya, Bihar</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left Content Column */}
+            <div className="lg:col-span-7">
+              {/* Status Pill */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-slate-200 mb-6">
+                <span className="w-2 h-2 rounded-full bg-accent-400 animate-pulse" />
+                <span>Direct Selling Agent (DSA) • Headquarters: Gaya, Bihar</span>
+              </div>
+
+              {/* Main Headline */}
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight sm:leading-tight">
+                Business Funding That Moves Your Business Forward
+              </h1>
+
+              {/* Subheadline with 1 Crore */}
+              <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
+                Explore business financing solutions from <strong className="text-white font-semibold">₹10 lakh to ₹1 Crore</strong> for business expansion, working capital, machinery purchases, and seasonal inventory across Bihar.
+              </p>
+
+              {/* CTAs */}
+              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <Link
+                  href="/apply"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white font-bold text-sm sm:text-base shadow-xl shadow-accent-600/30 transition-all hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  <span>Check Loan Options</span>
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm sm:text-base border border-white/20 backdrop-blur-sm transition-all"
+                >
+                  <Phone className="w-4 h-4 text-accent-400" />
+                  <span>Talk to Our Team in Gaya</span>
+                </Link>
+              </div>
+
+              {/* Trust Points */}
+              <div className="mt-10 pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
+                <div>
+                  <span className="block text-xl sm:text-2xl font-black text-white">₹10L - ₹1 Cr</span>
+                  <span className="text-[11px] text-slate-400">Financing Range</span>
+                </div>
+                <div>
+                  <span className="block text-xl sm:text-2xl font-black text-white">Multiple</span>
+                  <span className="text-xs text-slate-400">Partner Banks & NBFCs</span>
+                </div>
+                <div>
+                  <span className="block text-xl sm:text-2xl font-black text-white">38 Districts</span>
+                  <span className="text-xs text-slate-400">Entire Bihar Coverage</span>
+                </div>
+                <div>
+                  <span className="block text-xl sm:text-2xl font-black text-accent-400">₹0 Upfront</span>
+                  <span className="text-xs text-slate-400">Zero Processing Charges</span>
+                </div>
+              </div>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight sm:leading-tight">
-              Business Funding That Moves Your Business Forward
-            </h1>
+            {/* Right Hero Image Card */}
+            <div className="lg:col-span-5 relative">
+              <div className="relative mx-auto max-w-md lg:max-w-none rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-brand-900/40 backdrop-blur-md">
+                <img
+                  src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80"
+                  alt="Business meeting and enterprise finance consultation"
+                  className="w-full h-80 sm:h-96 object-cover object-center brightness-90 contrast-105"
+                  loading="eager"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/30 to-transparent" />
 
-            {/* Subheadline */}
-            <p className="mt-6 text-base sm:text-xl text-slate-300 leading-relaxed font-normal">
-              Explore business financing solutions from <strong className="text-white font-semibold">₹10 lakh to ₹50 lakh</strong> for business expansion, working capital, machinery purchases, and seasonal inventory across Bihar.
-            </p>
+                {/* Floating Badge 1 - Top Left */}
+                <div className="absolute top-4 left-4 bg-brand-950/80 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-xl text-xs font-semibold text-white shadow-lg flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-accent-400" />
+                  <span>Financing Upto ₹1 Crore</span>
+                </div>
 
-            {/* CTAs */}
-            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Link
-                href="/apply"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-accent-600 hover:bg-accent-500 text-white font-bold text-base shadow-xl shadow-accent-600/30 transition-all hover:-translate-y-0.5 active:translate-y-0"
-              >
-                <span>Check Loan Options</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-base border border-white/20 backdrop-blur-sm transition-all"
-              >
-                <Phone className="w-4 h-4 text-accent-400" />
-                <span>Talk to Our Team in Gaya</span>
-              </Link>
-            </div>
-
-            {/* Trust Points */}
-            <div className="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-6 text-left">
-              <div>
-                <span className="block text-xl sm:text-2xl font-black text-white">₹10L - ₹50L</span>
-                <span className="text-xs text-slate-400">Financing Range</span>
-              </div>
-              <div>
-                <span className="block text-xl sm:text-2xl font-black text-white">Multiple</span>
-                <span className="text-xs text-slate-400">Partner Banks & NBFCs</span>
-              </div>
-              <div>
-                <span className="block text-xl sm:text-2xl font-black text-white">38 Districts</span>
-                <span className="text-xs text-slate-400">Entire Bihar Coverage</span>
-              </div>
-              <div>
-                <span className="block text-xl sm:text-2xl font-black text-accent-400">₹0 Upfront</span>
-                <span className="text-xs text-slate-400">Zero Processing Charges</span>
+                {/* Floating Badge 2 - Bottom Content */}
+                <div className="absolute bottom-4 left-4 right-4 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl text-xs space-y-1.5 shadow-xl">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-white text-sm">Gaya Operational Hub</span>
+                    <span className="text-[10px] uppercase font-bold text-accent-400 bg-accent-500/20 px-2 py-0.5 rounded">
+                      Direct Selling Agent
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-200 leading-snug">
+                    Assisting manufacturers, rice mills, wholesalers, and traders across Patna, Gaya, Muzaffarpur, and all 38 Bihar districts.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -173,6 +208,7 @@ export default async function HomePage() {
                 roi={product.roi}
                 features={product.features}
                 slug={product.slug}
+                image={product.image}
                 popular={idx === 0}
               />
             ))}
@@ -322,18 +358,22 @@ export default async function HomePage() {
             </div>
 
             {/* Visual Box */}
-            <div className="bg-gradient-to-br from-brand-950 to-brand-900 rounded-3xl p-8 sm:p-10 text-white relative shadow-2xl">
-              <div className="space-y-6">
-                <div className="flex items-center justify-between pb-6 border-b border-brand-800">
-                  <div>
-                    <span className="text-xs text-accent-400 font-semibold uppercase tracking-wider">Dedicated Territory</span>
-                    <h3 className="text-xl font-bold text-white mt-1">Bihar State Operations</h3>
-                  </div>
-                  <span className="px-3 py-1 rounded-full bg-accent-500/20 text-accent-400 text-xs font-semibold">
-                    Active On-Ground
-                  </span>
+            <div className="bg-gradient-to-br from-brand-950 to-brand-900 rounded-3xl overflow-hidden text-white relative shadow-2xl border border-brand-800">
+              <div className="h-44 relative overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=800&q=80"
+                  alt="Enterprise business growth in Bihar"
+                  className="w-full h-full object-cover brightness-75"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-950 to-transparent" />
+                <div className="absolute bottom-3 left-6">
+                  <span className="text-[10px] text-accent-400 font-bold uppercase tracking-wider block">Dedicated Territory</span>
+                  <h3 className="text-xl font-bold text-white">Bihar State Operations</h3>
                 </div>
+              </div>
 
+              <div className="p-6 sm:p-8 space-y-4">
                 <div className="space-y-3 text-xs text-slate-300">
                   <div className="flex justify-between py-2 border-b border-brand-800/60">
                     <span className="text-slate-400">Headquarters</span>
@@ -345,7 +385,7 @@ export default async function HomePage() {
                   </div>
                   <div className="flex justify-between py-2 border-b border-brand-800/60">
                     <span className="text-slate-400">Facility Range</span>
-                    <span className="font-semibold text-white">₹10 Lakh to ₹50 Lakh</span>
+                    <span className="font-semibold text-accent-400 font-bold">₹10 Lakh to ₹1 Crore</span>
                   </div>
                   <div className="flex justify-between py-2 border-b border-brand-800/60">
                     <span className="text-slate-400">Key Business Clusters</span>
@@ -357,7 +397,7 @@ export default async function HomePage() {
                   </div>
                 </div>
 
-                <div className="pt-4">
+                <div className="pt-2">
                   <Link
                     href="/apply"
                     className="w-full py-3.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-accent-600/30 transition-all"
@@ -454,7 +494,17 @@ export default async function HomePage() {
                 key={post.id}
                 className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
               >
-                <div className="p-7 flex flex-col flex-1">
+                {post.coverImage && (
+                  <div className="h-44 w-full overflow-hidden bg-slate-100">
+                    <img
+                      src={post.coverImage}
+                      alt={post.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                  </div>
+                )}
+                <div className="p-6 sm:p-7 flex flex-col flex-1">
                   <div className="flex items-center justify-between text-xs text-slate-500 mb-3">
                     <span className="font-semibold text-accent-700 bg-accent-50 px-2.5 py-0.5 rounded-lg">
                       {post.category}
@@ -474,7 +524,7 @@ export default async function HomePage() {
                     {post.summary}
                   </p>
 
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between mt-auto">
                     <span className="text-[11px] text-slate-400 font-medium">By {post.author}</span>
                     <Link
                       href={`/blog/${post.slug}`}

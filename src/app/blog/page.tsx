@@ -39,6 +39,16 @@ export default async function BlogIndexPage() {
                 key={post.id}
                 className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
               >
+                {post.coverImage && (
+                  <div className="h-48 w-full overflow-hidden bg-slate-100">
+                    <img
+                      src={post.coverImage}
+                      alt={post.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                  </div>
+                )}
                 <div className="p-7">
                   <div className="flex items-center justify-between text-xs text-slate-500 mb-3">
                     <span className="font-semibold text-accent-700 bg-accent-50 px-2.5 py-0.5 rounded-lg">

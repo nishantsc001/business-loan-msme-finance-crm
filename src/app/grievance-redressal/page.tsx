@@ -73,7 +73,7 @@ export default function GrievanceRedressalPage() {
             </div>
             <div className="p-4 rounded-xl border border-slate-200">
               <span className="font-bold text-brand-900">Level 2 - Branch Sales Manager (Gaya / Patna):</span>
-              <p className="text-slate-600 mt-1">If unresolved within 24 hours, email support@pragatifinance.in with your Enquiry Reference ID. Typical turnaround: 48 working hours.</p>
+              <p className="text-slate-600 mt-1">If unresolved within 24 hours, email {COMPANY_CONFIG.contact.email} with your Enquiry Reference ID. Typical turnaround: 48 working hours.</p>
             </div>
             <div className="p-4 rounded-xl border border-slate-200">
               <span className="font-bold text-brand-900">Level 3 - Principal Grievance Officer:</span>

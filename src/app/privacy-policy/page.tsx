@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-lg font-bold text-brand-900">3. Purpose and Legal Basis of Processing</h2>
           <p>We process collected data exclusively to:</p>
           <ul className="list-disc pl-5 space-y-1.5 text-xs">
-            <li>Evaluate preliminary business eligibility for commercial credit products from ₹10 Lakh to ₹50 Lakh.</li>
+            <li>Evaluate preliminary business eligibility for commercial credit products from ₹10 Lakh to ₹1 Crore.</li>
             <li>Communicate with you via telephone, WhatsApp, SMS, or email regarding your specific financing request.</li>
             <li>Share relevant application dossiers with associated RBI-regulated partner Banks and NBFCs solely upon your documented consent.</li>
             <li>Maintain statutory records, audit histories, and comply with applicable Indian laws and regulatory mandates.</li>

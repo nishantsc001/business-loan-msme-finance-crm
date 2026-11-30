@@ -4,8 +4,8 @@ import { ProductPageTemplate } from '@/components/ProductPageTemplate';
 import { COMPANY_CONFIG } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: `Business Loans in Bihar (₹10L - ₹50L) | ${COMPANY_CONFIG.name}`,
-  description: `Explore business financing solutions from ₹10 lakh to ₹50 lakh for working capital, machinery, and trade expansion across Bihar via associated Banks & NBFCs.`,
+  title: `Business Loans in Bihar (₹10L - ₹1 Crore) | ${COMPANY_CONFIG.name}`,
+  description: `Explore business financing solutions from ₹10 lakh to ₹1 Crore for working capital, machinery, and trade expansion across Bihar via associated Banks & NBFCs.`,
 };
 
 export default function BusinessLoanPage() {
@@ -13,13 +13,14 @@ export default function BusinessLoanPage() {
     <ProductPageTemplate
       title="Business Loan"
       badge="Commercial Business Finance"
-      heroHeadline="Business Financing from ₹10 Lakh to ₹50 Lakh in Bihar"
+      heroHeadline="Business Financing from ₹10 Lakh to ₹1 Crore in Bihar"
       heroSubheadline="Empowering proprietary firms, partnerships, and private companies with structured credit solutions for working capital, seasonal stock, and business expansion."
-      loanRange="₹10 Lakh to ₹50 Lakh"
-      indicativeRoi="Starting 11.5% p.a.*"
+      loanRange="₹10 Lakh to ₹1 Crore"
+      indicativeRoi="Starting 10.5% p.a.*"
       tenureRange="12 to 60 Months"
       processingTime="3 to 7 Working Days"
       productTypeParam="unsecured_business_loan"
+      image="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80"
       productExplanation={[
         "Business loans are specialized commercial credit facilities provided by institutional lenders (commercial banks and non-banking financial companies) to registered business enterprises. In a fast-growing state like Bihar, access to timely commercial capital is essential for business continuity and market expansion.",
         "As an experienced Direct Selling Agent (DSA) based in Gaya, Pragati Business Finance bridges the gap between local enterprise owners and leading institutional lenders. We evaluate your turnover, GST compliance, and current account banking to recommend suitable lender options matching your cash flow profile."
@@ -32,7 +33,7 @@ export default function BusinessLoanPage() {
         "Light engineering and metal fabrication workshops across Bihar"
       ]}
       features={[
-        "Flexible loan quantum from ₹10 Lakh to ₹50 Lakh",
+        "Flexible loan quantum from ₹10 Lakh to ₹1 Crore",
         "No collateral required for eligible unsecured options",
         "Tenures up to 5 years with predictable monthly EMI schedules",
         "Direct disbursement into your primary business current account",

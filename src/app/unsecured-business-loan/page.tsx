@@ -13,13 +13,14 @@ export default function UnsecuredBusinessLoanPage() {
     <ProductPageTemplate
       title="Unsecured Business Loan"
       badge="Zero Property Collateral"
-      heroHeadline="Unsecured Business Loans from ₹10 Lakh to ₹45 Lakh"
+      heroHeadline="Unsecured Business Loans from ₹10 Lakh to ₹50 Lakh"
       heroSubheadline="Fast working capital facilities without pledging land, residential, or commercial property collateral. Sanctioned based on your business cash flow and banking health."
-      loanRange="₹10 Lakh to ₹45 Lakh"
+      loanRange="₹10 Lakh to ₹50 Lakh"
       indicativeRoi="Starting 13.5% p.a.*"
       tenureRange="12 to 48 Months"
       processingTime="3 to 5 Working Days"
       productTypeParam="unsecured_business_loan"
+      image="https://images.unsplash.com/photo-1556742049-0a67e5572293?auto=format&fit=crop&w=800&q=80"
       productExplanation={[
         "An unsecured business loan is an ideal capital facility for fast-moving traders, retailers, and distributors who do not wish to or cannot mortgage property collateral. Instead of asset backing, institutional underwriters evaluate the consistency of your monthly current account bank credits, your GST return velocity, and your bureau credit history.",
         "Through our DSA partnerships with leading private banks and top-tier NBFCs in Bihar, we help business owners present clean, structured credit files that accelerate institutional sanction without cumbersome physical asset valuations."

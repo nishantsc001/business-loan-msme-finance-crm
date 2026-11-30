@@ -11,7 +11,7 @@ A modern, responsive, high-converting Business Loan & MSME Finance web applicati
 ### 1. Public Fintech Website
 - **Branding & Visual Design:** Professional deep navy blue (`#0B192C` / `#0F2854`) and emerald green (`#059669`) color system, clean typography, rounded cards, and responsive layout.
 - **Service Territory:** Gaya Headquarters with operational coverage across all **38 Districts of Bihar** (Patna, Gaya, Muzaffarpur, Bhagalpur, Begusarai, Rohtas, Purnia, Darbhanga, etc.).
-- **Loan Products (₹10 Lakh to ₹50 Lakh):**
+- **Loan Products (₹10 Lakh to ₹1 Crore):**
   - **Unsecured Business Loan:** No property collateral required, fast working capital based on turnover & banking.
   - **Secured Business Loan:** Asset-backed facilities with lower interest rates and higher limits.
   - **MSME Business Loan:** Aligned with priority sector lending norms for Udyam-registered enterprises.
@@ -23,7 +23,7 @@ A modern, responsive, high-converting Business Loan & MSME Finance web applicati
   - `/msme-loan`
   - `/loan-against-property`
 - **Interactive Business Loan EMI Calculator:**
-  - Working sliders for Loan Amount (₹10L - ₹50L), Interest Rate (9.5% - 24.0% p.a.), and Tenure (12 - 84 months).
+  - Working sliders for Loan Amount (₹10L - ₹1 Crore), Interest Rate (9.5% - 24.0% p.a.), and Tenure (12 - 84 months).
   - Accurate reducing-balance EMI, total interest, and principal-to-interest breakdown.
   - One-click **"Apply with this calculation"** carrying parameters into the enquiry form.
 - **Knowledge & Legal Pages:**
@@ -40,7 +40,7 @@ A modern, responsive, high-converting Business Loan & MSME Finance web applicati
 ### 2. Advanced 5-Step Business Loan Enquiry Form (`/apply`)
 - **Step 1 – Personal Details:** Full name (as per PAN), 10-digit mobile number, email, Bihar district selector (all 38 districts), city/town, preferred contact method (Phone / WhatsApp / Email).
 - **Step 2 – Business Details:** Trade name, industry type, constitution (Proprietorship, Partnership, LLP, Pvt Ltd), operating vintage, GST status, annual turnover, monthly banking credit turnover, pincode.
-- **Step 3 – Loan Requirements:** Selected product, required amount (₹10L - ₹50L), loan purpose, preferred tenure, existing loan EMI obligations.
+- **Step 3 – Loan Requirements:** Selected product, required amount (₹10L - ₹1 Crore), loan purpose, preferred tenure, existing loan EMI obligations.
 - **Step 4 – Financial Profile:** ITR availability (1, 2, 3 years, not filed), GST return regularity, 12-month current account statement availability, CIBIL score range, property collateral availability.
 - **Step 5 – Consent & Compliance:**
   - Explicit, un-preselected consent to be contacted.

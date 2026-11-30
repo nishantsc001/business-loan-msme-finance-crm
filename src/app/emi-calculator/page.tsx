@@ -6,7 +6,7 @@ import { COMPANY_CONFIG } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: `Business Loan EMI Calculator | ${COMPANY_CONFIG.name}`,
-  description: `Calculate your monthly EMI, total interest, and loan amortization schedule for business loans from ₹10 Lakh to ₹50 Lakh in Bihar.`,
+  description: `Calculate your monthly EMI, total interest, and loan amortization schedule for business loans from ₹10 Lakh to ₹1 Crore in Bihar.`,
 };
 
 export default function EmiCalculatorPage() {

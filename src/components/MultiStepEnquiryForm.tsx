@@ -140,8 +140,8 @@ export function MultiStepEnquiryForm() {
     }
 
     if (step === 3) {
-      if (formData.requiredAmountLakhs < 10 || formData.requiredAmountLakhs > 50) {
-        setErrorMessage('Loan amount must be between ₹10 Lakh and ₹50 Lakh.');
+      if (formData.requiredAmountLakhs < 10 || formData.requiredAmountLakhs > 100) {
+        setErrorMessage('Loan amount must be between ₹10 Lakh and ₹1 Crore.');
         return false;
       }
       return true;
@@ -219,7 +219,7 @@ export function MultiStepEnquiryForm() {
           <span className="text-xs text-slate-300 font-medium">
             {currentStep === 1 && "Personal & Contact Information"}
             {currentStep === 2 && "Business & Enterprise Profile"}
-            {currentStep === 3 && "Loan Requirements (₹10L - ₹50L)"}
+            {currentStep === 3 && "Loan Requirements (₹10L - ₹1 Crore)"}
             {currentStep === 4 && "Financial Profile & Collateral"}
             {currentStep === 5 && "Consent & Compliance Verification"}
           </span>
@@ -525,7 +525,7 @@ export function MultiStepEnquiryForm() {
             <div className="border-b border-slate-100 pb-4">
               <h3 className="text-lg font-bold text-brand-900">Loan Facility Details</h3>
               <p className="text-xs text-slate-500 mt-1">
-                Select your desired borrowing amount and tenure within our ₹10L - ₹50L range.
+                Select your desired borrowing amount and tenure within our ₹10L - ₹1 Crore range.
               </p>
             </div>
 
@@ -561,16 +561,16 @@ export function MultiStepEnquiryForm() {
               <div>
                 <div className="flex justify-between items-center mb-2">
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                    Required Loan Amount (₹10 Lakh - ₹50 Lakh) *
+                    Required Loan Amount (₹10 Lakh - ₹1 Crore) *
                   </label>
                   <span className="text-base font-extrabold text-accent-700 bg-accent-50 px-3 py-0.5 rounded-xl">
-                    ₹{formData.requiredAmountLakhs} Lakh
+                    {formData.requiredAmountLakhs >= 100 ? '₹1 Crore' : `₹${formData.requiredAmountLakhs} Lakh`}
                   </span>
                 </div>
                 <input
                   type="range"
                   min={10}
-                  max={50}
+                  max={100}
                   step={1}
                   value={formData.requiredAmountLakhs}
                   onChange={(e) => updateField('requiredAmountLakhs', Number(e.target.value))}
@@ -578,8 +578,8 @@ export function MultiStepEnquiryForm() {
                 />
                 <div className="flex justify-between text-xs text-slate-400 mt-1">
                   <span>₹10 Lakh</span>
-                  <span>₹30 Lakh</span>
                   <span>₹50 Lakh</span>
+                  <span>₹1 Crore</span>
                 </div>
               </div>
 

@@ -5,8 +5,8 @@ import { Footer } from '@/components/Footer';
 import { COMPANY_CONFIG } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: `${COMPANY_CONFIG.name} | Business Loans & MSME Finance in Bihar (₹10L - ₹50L)`,
-  description: `Facilitating unsecured business loans, MSME finance, and loan against property from ₹10 lakh to ₹50 lakh for enterprises across Gaya, Patna, and all 38 districts of Bihar through multiple associated banks & NBFCs.`,
+  title: `${COMPANY_CONFIG.name} | Business Loans & MSME Finance in Bihar (₹10L - ₹1 Crore)`,
+  description: `Facilitating unsecured business loans, MSME finance, and loan against property from ₹10 lakh to ₹1 Crore for enterprises across Gaya, Patna, and all 38 districts of Bihar through multiple associated banks & NBFCs.`,
   keywords: [
     'Business loan Bihar',
     'MSME loan Gaya',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   authors: [{ name: COMPANY_CONFIG.name }],
   openGraph: {
     title: `${COMPANY_CONFIG.name} - Business Loans in Bihar`,
-    description: `Explore business financing from ₹10 lakh to ₹50 lakh for working capital, machinery, and business expansion across Bihar.`,
+    description: `Explore business financing from ₹10 lakh to ₹1 Crore for working capital, machinery, and business expansion across Bihar.`,
     type: 'website',
     locale: 'en_IN',
     siteName: COMPANY_CONFIG.name,

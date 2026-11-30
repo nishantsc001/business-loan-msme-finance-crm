@@ -5,7 +5,7 @@ import { ShieldCheck, Phone, CheckCircle2, Building2 } from 'lucide-react';
 import { COMPANY_CONFIG } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: `Apply for Business Loan (₹10L - ₹50L) | ${COMPANY_CONFIG.name}`,
+  title: `Apply for Business Loan (₹10L - ₹1 Crore) | ${COMPANY_CONFIG.name}`,
   description: `Complete our 5-step business financing application. Multi-lender options across Bihar with zero upfront charges.`,
 };
 
@@ -21,7 +21,7 @@ export default function ApplyPage() {
             Apply for Business Loan & MSME Credit
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Fill in your business details below to explore loan options between ₹10 Lakh and ₹50 Lakh through our associated Banks and NBFCs.
+            Fill in your business details below to explore loan options between ₹10 Lakh and ₹1 Crore through our associated Banks and NBFCs.
           </p>
         </div>
 

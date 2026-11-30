@@ -3,10 +3,21 @@ import { COMPANY_CONFIG } from './config';
 
 export const INITIAL_EMPLOYEES: Employee[] = [
   {
+    id: "EMP-000",
+    name: "Gopikant Jha",
+    email: "goikant77@gmail.com",
+    phone: "+91 99346 29880",
+    role: "super_admin",
+    isActive: true,
+    department: "Executive Management & Operations",
+    assignedLeadsCount: 20,
+    createdAt: "2026-01-01T10:00:00Z"
+  },
+  {
     id: "EMP-001",
     name: "Sunil Verma",
     email: "admin@pragatifinance.in",
-    phone: "+91 94312 87654",
+    phone: "+91 99346 29880",
     role: "super_admin",
     isActive: true,
     department: "Executive Management",
@@ -553,11 +564,11 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     id: "BLOG-001",
     slug: "business-loans-in-bihar-complete-guide",
     title: "Business Loans in Bihar: Complete Guide for MSMEs & Traders (2026)",
-    summary: "Discover how small business owners, rice mills, and manufacturers in Bihar can access business funding from ₹10 lakh to ₹50 lakh through authorized banking channels.",
+    summary: "Discover how small business owners, rice mills, and manufacturers in Bihar can access business funding from ₹10 lakh to ₹1 Crore through authorized banking channels.",
     category: "MSME Finance Guide",
-    author: "Pragati Research Team",
-    coverImage: "/images/blog/bihar-business.jpg",
-    seoTitle: "Business Loans in Bihar (₹10L to ₹50L) - Eligibility, Documents & Guide",
+    author: "Gopikant Jha, Director",
+    coverImage: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80",
+    seoTitle: "Business Loans in Bihar (₹10L to ₹1 Crore) - Eligibility, Documents & Guide",
     seoDescription: "Comprehensive guide to securing business loans and MSME credit across Bihar including Patna, Gaya, Muzaffarpur, and Bhagalpur.",
     readTimeMinutes: 6,
     published: true,
@@ -575,7 +586,7 @@ As a dedicated business loan facilitation partner (DSA) headquartered in Gaya, o
 1. **Unsecured Business Loans (₹10 Lakh to ₹40 Lakh):**
    Tailored for retail and wholesale businesses demonstrating consistent monthly bank credits without pledging physical land or property collateral.
 
-2. **Secured Business Loans & Working Capital Facilities (₹15 Lakh to ₹50 Lakh+):**
+2. **Secured Business Loans & Working Capital Facilities (₹15 Lakh to ₹1 Crore+):**
    Designed for manufacturing units, cold chains, and industrial processors with registered property assets seeking lower interest outlays.
 
 3. **Priority Sector MSME Loans:**
@@ -595,9 +606,9 @@ As a dedicated business loan facilitation partner (DSA) headquartered in Gaya, o
     summary: "A practical, step-by-step checklist of financial statements, GST returns, and registration certificates required when applying for business finance.",
     category: "Documentation & Process",
     author: "Pooja Kumari, Credit Lead",
-    coverImage: "/images/blog/documents-guide.jpg",
+    coverImage: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=800&q=80",
     seoTitle: "MSME Loan Eligibility Criteria & Required Documents in Bihar",
-    seoDescription: "Find out the exact documentation checklist required by institutional lenders for business loans between ₹10L and ₹50L in Bihar.",
+    seoDescription: "Find out the exact documentation checklist required by institutional lenders for business loans between ₹10L and ₹1 Crore in Bihar.",
     readTimeMinutes: 5,
     published: true,
     publishedAt: "2026-11-20T10:00:00Z",
@@ -605,7 +616,7 @@ As a dedicated business loan facilitation partner (DSA) headquartered in Gaya, o
     content: `
 ### Preparing an Audit-Ready Business Loan File
 
-When an enterprise in Gaya or Patna approaches a bank or NBFC for a business loan between ₹10 lakh and ₹50 lakh, the speed of approval depends directly on file completeness. Financial institutions in India operate under strict regulatory underwriting standards.
+When an enterprise in Gaya or Patna approaches a bank or NBFC for a business loan between ₹10 lakh and ₹1 Crore, the speed of approval depends directly on file completeness. Financial institutions in India operate under strict regulatory underwriting standards.
 
 ### The 4 Pillars of Lender Evaluation
 
@@ -626,8 +637,8 @@ When an enterprise in Gaya or Patna approaches a bank or NBFC for a business loa
     title: "Unsecured Business Loan vs Loan Against Property (LAP): Which is Right for You?",
     summary: "Compare tenure, interest rates, collateral obligations, and processing timelines to choose the optimal financing route for your enterprise.",
     category: "Financial Planning",
-    author: "Sunil Verma, Director",
-    coverImage: "/images/blog/lap-vs-unsecured.jpg",
+    author: "Gopikant Jha, Director",
+    coverImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
     seoTitle: "Business Loan vs Loan Against Property (LAP) in Bihar - Detailed Comparison",
     seoDescription: "Detailed comparison between unsecured business loans and loan against property (LAP) in terms of EMI, interest rate, and tenure.",
     readTimeMinutes: 7,
@@ -644,7 +655,7 @@ Every business owner confronts the dilemma: Should you take an unsecured busines
 | Parameter | Unsecured Business Loan | Loan Against Property (LAP) |
 |---|---|---|
 | **Collateral Required** | None | Residential / Commercial / Industrial Property |
-| **Loan Amount Range** | ₹10 Lakh to ₹40 Lakh | ₹15 Lakh to ₹50 Lakh+ |
+| **Loan Amount Range** | ₹10 Lakh to ₹50 Lakh | ₹15 Lakh to ₹1 Crore+ |
 | **Typical Repayment Tenure** | 12 to 48 Months | 36 to 120 Months |
 | **Indicative Interest Range** | 13.5% to 19.5% p.a. | 9.99% to 14.0% p.a. |
 | **Processing Turnaround** | 3 to 7 working days | 10 to 18 working days (legal & technical) |
