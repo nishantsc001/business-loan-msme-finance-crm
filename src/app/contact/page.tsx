@@ -148,7 +148,7 @@ export default function ContactPage() {
                   <span>Important Borrower Advisory</span>
                 </div>
                 <p className="leading-relaxed">
-                  Pragati Business Finance will NEVER ask you to deposit money into individual personal accounts or share confidential OTPs or banking login passwords. All official correspondence originates from @pragatifinance.in.
+                  Pragati Business Finance will NEVER ask you to deposit money into individual personal accounts or share confidential OTPs or banking login passwords. All official correspondence originates from {COMPANY_CONFIG.contact.email}.
                 </p>
               </div>
             </div>

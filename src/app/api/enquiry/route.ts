@@ -87,8 +87,8 @@ export async function POST(req: NextRequest) {
       referralCode: body.referralCode || '',
 
       status: 'new_lead',
-      assignedEmployeeId: 'EMP-004',
-      assignedEmployeeName: 'Anjali Mishra'
+      assignedEmployeeId: 'EMP-000',
+      assignedEmployeeName: 'Gopikant Jha'
     });
 
     return NextResponse.json({

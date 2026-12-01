@@ -8,8 +8,8 @@ import { COMPANY_CONFIG } from '@/lib/config';
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('goikant77@gmail.com');
-  const [password, setPassword] = useState('admin123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -75,13 +75,14 @@ export default function AdminLoginPage() {
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
               <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                Employee Email ID
+                Authorized Email ID
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   type="email"
                   required
+                  placeholder="Enter authorized email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-900"
@@ -98,6 +99,7 @@ export default function AdminLoginPage() {
                 <input
                   type="password"
                   required
+                  placeholder="Enter CRM password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-900"
@@ -105,12 +107,11 @@ export default function AdminLoginPage() {
               </div>
             </div>
 
-            {/* Quick Demo Credentials Assistant */}
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-600 space-y-1">
-              <span className="font-semibold text-brand-900 block">Staff Portal Login Credentials:</span>
-              <p>Officer: <strong>Gopikant Jha</strong> (<code className="text-brand-900 font-mono">goikant77@gmail.com</code>)</p>
-              <p>Alt: <code className="text-brand-900 font-mono">pooja@pragatifinance.in</code> (Sales Manager)</p>
-              <p>Password: <code className="text-brand-900 font-mono">admin123</code></p>
+            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-500 flex items-start gap-2">
+              <ShieldCheck className="w-4 h-4 text-accent-600 shrink-0 mt-0.5" />
+              <span>
+                Protected Portal: Access is strictly limited to pre-authorized email addresses.
+              </span>
             </div>
 
             <button

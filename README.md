@@ -128,14 +128,9 @@ Protected by role-based authentication (`/admin/login`).
 
 ---
 
-## 🔑 Default Staff Credentials (Demo & Testing)
+## 🔑 CRM Access Control
 
-| Role | Email | Password |
-|---|---|---|
-| **Super Admin** | `admin@pragatifinance.in` | `admin123` |
-| **Sales Manager** | `pooja@pragatifinance.in` | `admin123` |
-| **Loan Executive** | `amitabh@pragatifinance.in` | `admin123` |
-| **Telecaller** | `anjali@pragatifinance.in` | `admin123` |
+Access to `/admin/dashboard` is strictly restricted to pre-authorized personnel emails configured in `src/lib/auth-config.ts`. Dummy accounts have been removed.
 
 ---
 

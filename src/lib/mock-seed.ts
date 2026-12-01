@@ -12,50 +12,6 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     department: "Executive Management & Operations",
     assignedLeadsCount: 20,
     createdAt: "2026-01-01T10:00:00Z"
-  },
-  {
-    id: "EMP-001",
-    name: "Sunil Verma",
-    email: "admin@pragatifinance.in",
-    phone: "+91 99346 29880",
-    role: "super_admin",
-    isActive: true,
-    department: "Executive Management",
-    assignedLeadsCount: 14,
-    createdAt: "2026-01-10T10:00:00Z"
-  },
-  {
-    id: "EMP-002",
-    name: "Pooja Kumari",
-    email: "pooja@pragatifinance.in",
-    phone: "+91 98350 43210",
-    role: "sales_manager",
-    isActive: true,
-    department: "MSME Underwriting & Sales",
-    assignedLeadsCount: 28,
-    createdAt: "2026-01-15T11:00:00Z"
-  },
-  {
-    id: "EMP-003",
-    name: "Amitabh Ranjan",
-    email: "amitabh@pragatifinance.in",
-    phone: "+91 94700 89123",
-    role: "loan_executive",
-    isActive: true,
-    department: "Field Credit & Verification",
-    assignedLeadsCount: 19,
-    createdAt: "2026-02-01T09:30:00Z"
-  },
-  {
-    id: "EMP-004",
-    name: "Anjali Mishra",
-    email: "anjali@pragatifinance.in",
-    phone: "+91 70044 11223",
-    role: "telecaller",
-    isActive: true,
-    department: "Inbound Lead Qualification",
-    assignedLeadsCount: 22,
-    createdAt: "2026-02-10T10:15:00Z"
   }
 ];
 
@@ -196,23 +152,23 @@ export const INITIAL_LEADS: Lead[] = [
     utmCampaign: "bihar_msme_expansion",
     landingPage: "/msme-loan",
     status: "submitted_to_lender",
-    assignedEmployeeId: "EMP-002",
-    assignedEmployeeName: "Pooja Kumari",
+    assignedEmployeeId: "EMP-000",
+    assignedEmployeeName: "Gopikant Jha",
     assignedLenderId: "LP-001",
     assignedLenderName: "State Bank of India (SME Branch)",
     lenderApplicationRef: "SBI-SME-2026-8812",
     notes: [
       {
         id: "NOTE-1",
-        authorId: "EMP-004",
-        authorName: "Anjali Mishra",
+        authorId: "EMP-000",
+        authorName: "Gopikant Jha",
         content: "Spoke with Mr. Gupta. Business operates since 2020 near Sherghati road. 3-year ITRs show consistent 18% YoY top-line growth. Sent document checklist via WhatsApp.",
         createdAt: "2026-11-20T10:30:00Z"
       },
       {
         id: "NOTE-2",
-        authorId: "EMP-002",
-        authorName: "Pooja Kumari",
+        authorId: "EMP-000",
+        authorName: "Gopikant Jha",
         content: "All documents verified (GSTR-3B, 12M current a/c statement with SBI, Title deed of mill premises). File submitted to SBI SME branch manager.",
         createdAt: "2026-11-24T14:20:00Z"
       }
@@ -222,8 +178,8 @@ export const INITIAL_LEADS: Lead[] = [
         id: "HIST-1",
         previousStatus: "new_lead",
         newStatus: "contacted",
-        changedById: "EMP-004",
-        changedByName: "Anjali Mishra",
+        changedById: "EMP-000",
+        changedByName: "Gopikant Jha",
         reason: "Initial qualification call completed",
         timestamp: "2026-11-20T10:30:00Z"
       },
@@ -231,8 +187,8 @@ export const INITIAL_LEADS: Lead[] = [
         id: "HIST-2",
         previousStatus: "contacted",
         newStatus: "qualified",
-        changedById: "EMP-002",
-        changedByName: "Pooja Kumari",
+        changedById: "EMP-000",
+        changedByName: "Gopikant Jha",
         reason: "Healthy turnover & clean banking",
         timestamp: "2026-11-21T11:00:00Z"
       },
@@ -240,8 +196,8 @@ export const INITIAL_LEADS: Lead[] = [
         id: "HIST-3",
         previousStatus: "qualified",
         newStatus: "submitted_to_lender",
-        changedById: "EMP-002",
-        changedByName: "Pooja Kumari",
+        changedById: "EMP-000",
+        changedByName: "Gopikant Jha",
         reason: "Dossier logged with SBI SME Credit Department",
         timestamp: "2026-11-24T14:20:00Z"
       }
@@ -256,7 +212,7 @@ export const INITIAL_LEADS: Lead[] = [
         fileUrl: "/secure-docs/BR-2026-00101/pan_promoter_rameshwar.pdf",
         uploadedAt: "2026-11-21T12:00:00Z",
         status: "verified",
-        verifiedBy: "Pooja Kumari"
+        verifiedBy: "Gopikant Jha"
       },
       {
         id: "DOC-102",
@@ -267,7 +223,7 @@ export const INITIAL_LEADS: Lead[] = [
         fileUrl: "/secure-docs/BR-2026-00101/sbi_current_account_12m.pdf",
         uploadedAt: "2026-11-21T12:15:00Z",
         status: "verified",
-        verifiedBy: "Pooja Kumari"
+        verifiedBy: "Gopikant Jha"
       }
     ],
     nextFollowUpDate: "2026-12-02",
@@ -307,8 +263,8 @@ export const INITIAL_LEADS: Lead[] = [
     leadSource: "website",
     landingPage: "/unsecured-business-loan",
     status: "sanctioned",
-    assignedEmployeeId: "EMP-002",
-    assignedEmployeeName: "Pooja Kumari",
+    assignedEmployeeId: "EMP-000",
+    assignedEmployeeName: "Gopikant Jha",
     assignedLenderId: "LP-002",
     assignedLenderName: "HDFC Bank Ltd. (Business Banking)",
     lenderApplicationRef: "HDFC-BB-PAT-90112",
@@ -316,8 +272,8 @@ export const INITIAL_LEADS: Lead[] = [
     notes: [
       {
         id: "NOTE-3",
-        authorId: "EMP-002",
-        authorName: "Pooja Kumari",
+        authorId: "EMP-000",
+        authorName: "Gopikant Jha",
         content: "HDFC approved ₹25 Lakh at 14.25% reducing rate with 36-month tenure. Sanction letter received. Customer reviewing terms.",
         createdAt: "2026-11-29T16:00:00Z"
       }
@@ -327,8 +283,8 @@ export const INITIAL_LEADS: Lead[] = [
         id: "HIST-4",
         previousStatus: "new_lead",
         newStatus: "qualified",
-        changedById: "EMP-002",
-        changedByName: "Pooja Kumari",
+        changedById: "EMP-000",
+        changedByName: "Gopikant Jha",
         reason: "Excellent credit score & no existing loans",
         timestamp: "2026-11-25T14:00:00Z"
       },
@@ -336,8 +292,8 @@ export const INITIAL_LEADS: Lead[] = [
         id: "HIST-5",
         previousStatus: "qualified",
         newStatus: "sanctioned",
-        changedById: "EMP-002",
-        changedByName: "Pooja Kumari",
+        changedById: "EMP-000",
+        changedByName: "Gopikant Jha",
         reason: "Sanction letter issued by HDFC Bank",
         timestamp: "2026-11-29T16:00:00Z"
       }
@@ -382,13 +338,13 @@ export const INITIAL_LEADS: Lead[] = [
     leadSource: "ca_accountant",
     referralCode: "CA-PAT-MANISH",
     status: "documents_pending",
-    assignedEmployeeId: "EMP-003",
-    assignedEmployeeName: "Amitabh Ranjan",
+    assignedEmployeeId: "EMP-000",
+    assignedEmployeeName: "Gopikant Jha",
     notes: [
       {
         id: "NOTE-4",
-        authorId: "EMP-003",
-        authorName: "Amitabh Ranjan",
+        authorId: "EMP-000",
+        authorName: "Gopikant Jha",
         content: "Met director Mr. Jha at Bela factory. Property papers for commercial godown need updated mutation receipt from Muzaffarpur circle office. Promised by Thursday.",
         createdAt: "2026-11-28T17:00:00Z"
       }
@@ -434,8 +390,8 @@ export const INITIAL_LEADS: Lead[] = [
     utmMedium: "paid_social",
     utmCampaign: "festive_retail_finance",
     status: "new_lead",
-    assignedEmployeeId: "EMP-004",
-    assignedEmployeeName: "Anjali Mishra",
+    assignedEmployeeId: "EMP-000",
+    assignedEmployeeName: "Gopikant Jha",
     notes: [],
     history: [],
     documents: [],
@@ -477,8 +433,8 @@ export const INITIAL_LEADS: Lead[] = [
     consentTimestamp: "2026-11-15T11:20:00Z",
     leadSource: "referral",
     status: "disbursed",
-    assignedEmployeeId: "EMP-003",
-    assignedEmployeeName: "Amitabh Ranjan",
+    assignedEmployeeId: "EMP-000",
+    assignedEmployeeName: "Gopikant Jha",
     assignedLenderId: "LP-005",
     assignedLenderName: "Piramal Capital & Housing Finance",
     lenderApplicationRef: "PIR-LAP-SAS-4491",
@@ -487,8 +443,8 @@ export const INITIAL_LEADS: Lead[] = [
     notes: [
       {
         id: "NOTE-5",
-        authorId: "EMP-003",
-        authorName: "Amitabh Ranjan",
+        authorId: "EMP-000",
+        authorName: "Gopikant Jha",
         content: "Disbursement completed directly to customer's current account. Legal valuation cleared at ₹88 Lakh.",
         createdAt: "2026-11-27T15:30:00Z"
       }
@@ -509,8 +465,8 @@ export const INITIAL_FOLLOWUPS: LeadFollowUp[] = [
     businessName: "Shree Radhey Vastralaya",
     scheduledDate: "2026-12-01",
     scheduledTime: "11:30",
-    assignedToId: "EMP-004",
-    assignedToName: "Anjali Mishra",
+    assignedToId: "EMP-000",
+    assignedToName: "Gopikant Jha",
     notes: "Call to understand exact GST filing vintage and introduce unsecured loan structure.",
     status: "pending",
     createdAt: "2026-11-29T10:15:00Z"
@@ -523,8 +479,8 @@ export const INITIAL_FOLLOWUPS: LeadFollowUp[] = [
     businessName: "Anwar Steel & Sanitary Ware Wholesalers",
     scheduledDate: "2026-12-01",
     scheduledTime: "14:00",
-    assignedToId: "EMP-002",
-    assignedToName: "Pooja Kumari",
+    assignedToId: "EMP-000",
+    assignedToName: "Gopikant Jha",
     notes: "Follow up on HDFC Bank sanction letter signing and NACH mandate submission.",
     status: "pending",
     createdAt: "2026-11-29T16:15:00Z"
@@ -537,8 +493,8 @@ export const INITIAL_FOLLOWUPS: LeadFollowUp[] = [
     businessName: "Maa Durga Flour & Modern Agro Mills",
     scheduledDate: "2026-12-02",
     scheduledTime: "12:00",
-    assignedToId: "EMP-002",
-    assignedToName: "Pooja Kumari",
+    assignedToId: "EMP-000",
+    assignedToName: "Gopikant Jha",
     notes: "Check with SBI SME credit processing cell regarding technical valuation report clearance.",
     status: "pending",
     createdAt: "2026-11-24T14:30:00Z"
@@ -551,8 +507,8 @@ export const INITIAL_FOLLOWUPS: LeadFollowUp[] = [
     businessName: "Mithila Agro & Fruit Packaging Units",
     scheduledDate: "2026-12-03",
     scheduledTime: "15:30",
-    assignedToId: "EMP-003",
-    assignedToName: "Amitabh Ranjan",
+    assignedToId: "EMP-000",
+    assignedToName: "Gopikant Jha",
     notes: "Collect updated circle office mutation receipt for Bela godown property.",
     status: "pending",
     createdAt: "2026-11-28T17:10:00Z"
@@ -605,7 +561,7 @@ As a dedicated business loan facilitation partner (DSA) headquartered in Gaya, o
     title: "MSME Loan Eligibility & Essential Documents Checklist in Bihar",
     summary: "A practical, step-by-step checklist of financial statements, GST returns, and registration certificates required when applying for business finance.",
     category: "Documentation & Process",
-    author: "Pooja Kumari, Credit Lead",
+    author: "Gopikant Jha, Principal Director",
     coverImage: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=800&q=80",
     seoTitle: "MSME Loan Eligibility Criteria & Required Documents in Bihar",
     seoDescription: "Find out the exact documentation checklist required by institutional lenders for business loans between ₹10L and ₹1 Crore in Bihar.",

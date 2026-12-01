@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAllEmployees } from '@/lib/db';
+import { isAuthorizedCrmEmail, CRM_ACCESS_PASSWORD } from '@/lib/auth-config';
 
 export async function POST(req: NextRequest) {
   try {
@@ -9,15 +10,23 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Email and password are required.' }, { status: 400 });
     }
 
-    const employees = await getAllEmployees();
-    const employee = employees.find(e => e.email.toLowerCase() === email.toLowerCase().trim());
+    const cleanEmail = email.toLowerCase().trim();
 
-    // Secure authentication check: accept predefined seed accounts
-    // Standard secure default password for admin/staff in this system
-    const isValidPassword = password === 'admin123' || password === 'pragati@2026';
+    // Enforce strict email allowlist
+    if (!isAuthorizedCrmEmail(cleanEmail)) {
+      return NextResponse.json({ error: 'Unauthorized email address. Access is restricted to authorized personnel only.' }, { status: 401 });
+    }
 
-    if (!employee || !isValidPassword) {
+    // Validate CRM access password
+    if (password !== CRM_ACCESS_PASSWORD) {
       return NextResponse.json({ error: 'Invalid staff email or password.' }, { status: 401 });
+    }
+
+    const employees = await getAllEmployees();
+    const employee = employees.find(e => e.email.toLowerCase() === cleanEmail);
+
+    if (!employee) {
+      return NextResponse.json({ error: 'Authorized employee profile not found.' }, { status: 401 });
     }
 
     if (!employee.isActive) {
@@ -69,6 +78,9 @@ export async function GET(req: NextRequest) {
 
   try {
     const decoded = JSON.parse(Buffer.from(sessionCookie, 'base64').toString('utf-8'));
+    if (!decoded.email || !isAuthorizedCrmEmail(decoded.email)) {
+      return NextResponse.json({ authenticated: false }, { status: 401 });
+    }
     return NextResponse.json({ authenticated: true, user: decoded });
   } catch {
     return NextResponse.json({ authenticated: false }, { status: 401 });

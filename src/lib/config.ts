@@ -23,7 +23,7 @@ export const COMPANY_CONFIG = {
     phone: "+91 99346 29880",
     tollFree: "1800 890 4589",
     mobileWhatsApp: "+91 99346 29880",
-    email: "enquiry@pragatifinance.in",
+    email: "goikant77@gmail.com",
     supportEmail: "goikant77@gmail.com",
     grievanceEmail: "goikant77@gmail.com",
     workingHours: "Monday to Saturday: 9:30 AM to 6:30 PM (IST)"

@@ -159,8 +159,8 @@ export async function createLead(data: Omit<Lead, 'id' | 'createdAt' | 'updatedA
     businessName: newLead.businessName,
     scheduledDate: tomorrowStr,
     scheduledTime: '11:00',
-    assignedToId: newLead.assignedEmployeeId || 'EMP-004',
-    assignedToName: newLead.assignedEmployeeName || 'Anjali Mishra',
+    assignedToId: newLead.assignedEmployeeId || 'EMP-000',
+    assignedToName: newLead.assignedEmployeeName || 'Gopikant Jha',
     notes: `Initial qualification call for new enquiry ${newLead.id} (${newLead.businessName}).`,
     status: 'pending',
     createdAt: now
