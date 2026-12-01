@@ -48,7 +48,7 @@ input[type=range] {
 .animate-ticker {
   display: flex;
   width: max-content;
-  animation: ticker 40s linear infinite;
+  animation: ticker 100s linear infinite;
   will-change: transform;
 }
 
