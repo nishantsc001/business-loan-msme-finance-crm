@@ -20,7 +20,7 @@ export default function MsmeLoanPage() {
       tenureRange="12 to 60 Months"
       processingTime="5 to 8 Working Days"
       productTypeParam="msme_loan"
-      image="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80"
+      image="/images/product-msme-bihar.jpg"
       productExplanation={[
         "The micro, small, and medium enterprise (MSME) sector is the backbone of Bihar's economic resilience. From handloom clusters in Bhagalpur to food packaging in Hajipur, local manufacturing and service enterprises drive local employment.",
         "Under Reserve Bank of India (RBI) priority sector guidelines, institutional banks are mandated to allocate dedicated credit quotas to qualified MSMEs. Our team in Gaya helps you align your Udyam registration, GST files, and project reports so institutional lenders can quickly review your priority credit eligibility."

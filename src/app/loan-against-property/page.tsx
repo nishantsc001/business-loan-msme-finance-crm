@@ -20,7 +20,7 @@ export default function LoanAgainstPropertyPage() {
       tenureRange="36 to 120 Months"
       processingTime="10 to 18 Working Days"
       productTypeParam="loan_against_property"
-      image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
+      image="/images/product-lap-bihar.jpg"
       productExplanation={[
         "Loan Against Property (LAP) is one of the most cost-effective borrowing instruments for entrepreneurs. By pledging an owned, clear-title residential or commercial property with an institutional lender, you secure substantial capital while retaining full continuous possession and business use of the asset.",
         "Because the loan is secured by prime real estate, lending institutions offer their most attractive interest rates and tenures stretching up to 10 years (120 months). This translates to drastically lower monthly instalments compared to short-term unsecured borrowings."

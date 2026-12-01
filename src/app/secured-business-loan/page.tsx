@@ -20,7 +20,7 @@ export default function SecuredBusinessLoanPage() {
       tenureRange="24 to 84 Months"
       processingTime="10 to 14 Working Days"
       productTypeParam="secured_business_loan"
-      image="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80"
+      image="/images/product-secured-bihar.jpg"
       productExplanation={[
         "Secured business loans provide enterprises with substantially larger funding limits and lower interest rates by offering asset backing. In Bihar's manufacturing and agro-processing sectors—such as the flour and rice mills of Rohtas and Gaya or the cold storages of Nalanda—collateralized facilities are the gold standard for sustainable growth.",
         "Our team coordinates the legal documentation, valuation vetting, and lender compliance to ensure your property collateral qualifies smoothly with public and private partner banks."

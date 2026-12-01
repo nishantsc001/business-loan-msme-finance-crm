@@ -203,9 +203,9 @@ export function HomeClient({ blogs, testimonials }: { blogs: BlogPost[]; testimo
             <div className="lg:col-span-5 relative">
               <div className="relative mx-auto max-w-md lg:max-w-none rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-brand-900/40 backdrop-blur-md">
                 <img
-                  src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80"
-                  alt="Business meeting and enterprise finance consultation"
-                  className="w-full h-80 sm:h-96 object-cover object-center brightness-90 contrast-105"
+                  src="/images/hero-bihar-finance.jpg"
+                  alt="Regional Bihar business loan consultation"
+                  className="w-full h-80 sm:h-96 object-cover object-center brightness-95 contrast-105"
                   loading="eager"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/30 to-transparent" />

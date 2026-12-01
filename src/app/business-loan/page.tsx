@@ -20,7 +20,7 @@ export default function BusinessLoanPage() {
       tenureRange="12 to 60 Months"
       processingTime="3 to 7 Working Days"
       productTypeParam="unsecured_business_loan"
-      image="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80"
+      image="/images/hero-bihar-finance.jpg"
       productExplanation={[
         "Business loans are specialized commercial credit facilities provided by institutional lenders (commercial banks and non-banking financial companies) to registered business enterprises. In a fast-growing state like Bihar, access to timely commercial capital is essential for business continuity and market expansion.",
         "As an experienced Direct Selling Agent (DSA) based in Gaya, Pragati Business Finance bridges the gap between local enterprise owners and leading institutional lenders. We evaluate your turnover, GST compliance, and current account banking to recommend suitable lender options matching your cash flow profile."
