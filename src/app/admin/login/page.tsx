@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Building2, Lock, Mail, ArrowRight, ShieldCheck, AlertCircle, Loader2 } from 'lucide-react';
 import { COMPANY_CONFIG } from '@/lib/config';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -40,18 +41,10 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <Link href="/" className="inline-flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 rounded-2xl bg-brand-900 text-white flex items-center justify-center font-bold shadow-lg">
-            <Building2 className="w-7 h-7 text-accent-400" />
-          </div>
+      <div className="sm:mx-auto sm:w-full sm:max-w-md flex flex-col items-center text-center px-4">
+        <Link href="/" className="inline-flex mb-3">
+          <BrandLogo subtitle="DSA Lead Management & CRM Portal" />
         </Link>
-        <h2 className="text-2xl font-extrabold text-brand-900 tracking-tight">
-          Pragati Business Finance
-        </h2>
-        <p className="text-xs text-slate-500 mt-1 font-medium">
-          DSA Lead Management & CRM Portal • Pan-Bihar Operations
-        </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">

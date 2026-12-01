@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_CONFIG } from '@/lib/config';
 import { useLanguage } from './LanguageContext';
+import { BrandLogo } from './BrandLogo';
 
 export function Footer() {
   const { isHi } = useLanguage();
@@ -31,19 +32,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-brand-800">
           {/* Col 1 & 2: Brand & DSA Statutory Disclosure */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-accent-600 flex items-center justify-center text-white font-bold shadow-md">
-                <Building2 className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="text-xl font-bold text-white tracking-tight">
-                  {isHi ? 'प्रगति बिज़नेस फाइनेंस' : COMPANY_CONFIG.name}
-                </span>
-                <p className="text-xs text-accent-400 font-medium">
-                  {isHi ? 'बिज़नेस फाइनेंस मध्यस्थ (DSA)' : 'Business Finance Intermediary (DSA)'}
-                </p>
-              </div>
-            </div>
+            <BrandLogo theme="dark" />
 
             <p className="text-xs text-slate-300 leading-relaxed">
               {isHi

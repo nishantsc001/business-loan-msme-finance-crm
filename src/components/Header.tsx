@@ -25,6 +25,7 @@ import { COMPANY_CONFIG } from '@/lib/config';
 import { TrustBadge } from './TrustBadge';
 import { LiveRateTicker } from './LiveRateTicker';
 import { useLanguage } from './LanguageContext';
+import { BrandLogo } from './BrandLogo';
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -92,21 +93,8 @@ export function Header() {
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20 gap-2">
             {/* Logo & Brand Identity */}
-            <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 pr-1">
-              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-brand-900 text-white flex items-center justify-center shrink-0 shadow-md shadow-brand-900/20 group-hover:bg-brand-800 transition-colors">
-                <Building2 className="w-5 h-5 sm:w-6 sm:h-6 text-accent-400" />
-              </div>
-              <div className="flex flex-col min-w-0">
-                <span className="text-sm sm:text-xl font-bold tracking-tight text-brand-900 group-hover:text-brand-800 transition-colors truncate">
-                  {isHi ? 'प्रगति बिज़नेस फाइनेंस' : COMPANY_CONFIG.name}
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-medium text-slate-500 uppercase tracking-wider flex items-center gap-1 truncate">
-                  <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-accent-600 shrink-0" />
-                  <span className="truncate">
-                    {isHi ? 'पैन-बिहार बिज़नेस फाइनेंस सुविधा (DSA)' : 'Pan-Bihar Business Finance Facilitator (DSA)'}
-                  </span>
-                </span>
-              </div>
+            <Link href="/" className="min-w-0 pr-1">
+              <BrandLogo />
             </Link>
 
             {/* Quick Links on Desktop for Instant Access */}
@@ -214,19 +202,7 @@ export function Header() {
               <div className="p-6 space-y-5">
                 {/* Drawer Top Header */}
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-xl bg-brand-900 text-white flex items-center justify-center font-bold">
-                      <Building2 className="w-5 h-5 text-accent-400" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-brand-900 text-sm leading-tight">
-                        {isHi ? 'प्रगति बिज़नेस फाइनेंस' : COMPANY_CONFIG.name}
-                      </h3>
-                      <p className="text-[10px] text-accent-700 font-semibold uppercase tracking-wider">
-                        {isHi ? 'पैन-बिहार लोन DSA' : 'Pan-Bihar Loan DSA'}
-                      </p>
-                    </div>
-                  </div>
+                  <BrandLogo compact />
 
                   <button
                     type="button"
