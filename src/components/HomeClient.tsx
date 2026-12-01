@@ -471,15 +471,15 @@ export function HomeClient({ blogs, testimonials }: { blogs: BlogPost[]; testimo
 
             {/* Visual Box with Plain Map of Bihar */}
             <div className="bg-gradient-to-br from-brand-950 to-brand-900 rounded-3xl overflow-hidden text-white relative shadow-2xl border border-brand-800">
-              <div className="h-56 sm:h-64 relative bg-slate-50 flex items-center justify-center p-4 border-b border-brand-800/40">
+              <div className="aspect-[4/3] w-full relative bg-slate-100 overflow-hidden border-b border-brand-800/40">
                 <img
                   src="/images/bihar-map.svg"
-                  alt="Plain Map of Bihar - All 38 Districts Coverage"
-                  className="w-full h-full object-contain"
+                  alt="Regional Map Highlighting Bihar Financing Coverage"
+                  className="w-full h-full object-cover"
                   loading="lazy"
                 />
-                <span className="absolute top-3 right-3 bg-brand-900/90 text-accent-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
-                  {isHi ? '38 जिले • पैन-बिहार' : '38 Districts • Pan-Bihar'}
+                <span className="absolute top-3 right-3 bg-brand-900/95 text-accent-400 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border border-accent-500/30">
+                  {isHi ? '● सक्रिय क्षेत्र: बिहार (38 जिले)' : '● Available in Bihar (38 Districts)'}
                 </span>
               </div>
 
