@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_CONFIG } from '@/lib/config';
 import { TrustBadge } from './TrustBadge';
+import { LiveRateTicker } from './LiveRateTicker';
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -42,6 +43,7 @@ export function Header() {
 
   return (
     <>
+      <LiveRateTicker />
       <TrustBadge variant="banner" />
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
