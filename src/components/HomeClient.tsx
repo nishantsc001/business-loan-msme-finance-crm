@@ -469,27 +469,30 @@ export function HomeClient({ blogs, testimonials }: { blogs: BlogPost[]; testimo
               </div>
             </div>
 
-            {/* Visual Box */}
+            {/* Visual Box with Plain Map of Bihar */}
             <div className="bg-gradient-to-br from-brand-950 to-brand-900 rounded-3xl overflow-hidden text-white relative shadow-2xl border border-brand-800">
-              <div className="h-44 relative overflow-hidden">
+              <div className="h-56 sm:h-64 relative bg-slate-50 flex items-center justify-center p-4 border-b border-brand-800/40">
                 <img
-                  src="https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=800&q=80"
-                  alt="Enterprise business growth in Bihar"
-                  className="w-full h-full object-cover brightness-75"
+                  src="/images/bihar-map.svg"
+                  alt="Plain Map of Bihar - All 38 Districts Coverage"
+                  className="w-full h-full object-contain"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-950 to-transparent" />
-                <div className="absolute bottom-3 left-6">
-                  <span className="text-[10px] text-accent-400 font-bold uppercase tracking-wider block">
-                    {isHi ? 'समर्पित कार्यक्षेत्र' : 'Dedicated Territory'}
-                  </span>
-                  <h3 className="text-xl font-bold text-white">
-                    {isHi ? 'पैन-बिहार कार्यक्षेत्र' : 'Bihar State Operations'}
-                  </h3>
-                </div>
+                <span className="absolute top-3 right-3 bg-brand-900/90 text-accent-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
+                  {isHi ? '38 जिले • पैन-बिहार' : '38 Districts • Pan-Bihar'}
+                </span>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-4">
+              <div className="px-6 sm:px-8 pt-6">
+                <span className="text-[10px] text-accent-400 font-bold uppercase tracking-wider block">
+                  {isHi ? 'समर्पित कार्यक्षेत्र' : 'Dedicated Territory'}
+                </span>
+                <h3 className="text-xl font-bold text-white mt-0.5">
+                  {isHi ? 'पैन-बिहार कार्यक्षेत्र' : 'Bihar State Operations'}
+                </h3>
+              </div>
+
+              <div className="p-6 sm:p-8 pt-4 space-y-4">
                 <div className="space-y-3 text-xs text-slate-300">
                   <div className="flex justify-between py-2 border-b border-brand-800/60">
                     <span className="text-slate-400">{isHi ? 'कार्य क्षेत्र' : 'Coverage'}</span>
