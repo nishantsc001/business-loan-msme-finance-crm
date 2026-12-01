@@ -1,19 +1,17 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { 
   Check, 
   ArrowRight, 
-  ShieldCheck, 
-  Clock, 
   FileText, 
-  HelpCircle, 
-  Banknote, 
-  Building, 
   CheckCircle2, 
   AlertCircle 
 } from 'lucide-react';
 import { FaqAccordion, FaqItem } from './FaqAccordion';
 import { EmiCalculator } from './EmiCalculator';
+import { useLanguage } from './LanguageContext';
 
 export interface ProductPageProps {
   title: string;
@@ -37,6 +35,39 @@ export interface ProductPageProps {
   image?: string;
 }
 
+const PRODUCT_TITLE_HI: Record<string, { title: string; headline: string; sub: string; badge: string }> = {
+  'Unsecured Business Loan': {
+    title: 'अनसिक्योर्ड बिज़नेस लोन',
+    badge: 'बिना प्रॉपर्टी गारंटी',
+    headline: 'बिना गारंटी ₹10 लाख से ₹50 लाख तक का अनसिक्योर्ड बिज़नेस लोन',
+    sub: 'मकान, ज़मीन या कमर्शियल प्रॉपर्टी गिरवी रखे बिना तेज़ वर्किंग कैपिटल। आपके व्यापार के कैश फ्लो और बैंक स्टेटमेंट के आधार पर मंजूरी।'
+  },
+  'Secured Business Loan': {
+    title: 'सिक्योर्ड बिज़नेस लोन',
+    badge: 'उच्च लिमिट एवं कम ब्याज',
+    headline: 'कम ब्याज पर ₹15 लाख से ₹1 करोड़ तक का सिक्योर्ड बिज़नेस लोन',
+    sub: 'मशीनरी खरीद, फैक्ट्री विस्तार और बड़े स्टॉक के लिए प्रॉपर्टी आधारित कम ब्याज दर वाली फंडिंग।'
+  },
+  'MSME Business Loan': {
+    title: 'MSME बिज़नेस लोन',
+    badge: 'सरकारी योजना व उद्यम आधारित',
+    headline: 'उद्यम-पंजीकृत उद्यमों के लिए ₹10 लाख से ₹1 करोड़ तक MSME लोन',
+    sub: 'राइस मिल, आटा चक्की, खाद्य प्रसंस्करण और छोटे निर्माताओं के लिए प्राथमिकता क्षेत्र आधारित कम ब्याज लोन।'
+  },
+  'Loan Against Property (LAP)': {
+    title: 'लोन अगेंस्ट प्रॉपर्टी (LAP)',
+    badge: '10 वर्ष तक लंबी अवधि',
+    headline: 'प्रॉपर्टी पर ₹15 लाख से ₹1 करोड़ तक का लोन (सबसे कम EMI)',
+    sub: 'अपनी रिहायशी, कमर्शियल या इंडस्ट्रियल प्रॉपर्टी पर 10 साल तक की अवधि के लिए किफायती फंडिंग।'
+  },
+  'Business Loan': {
+    title: 'बिज़नेस लोन',
+    badge: 'पैन-बिहार कमर्शियल क्रेडिट',
+    headline: 'बिहार के व्यापारियों के लिए ₹10 लाख से ₹1 करोड़ तक बिज़नेस लोन',
+    sub: 'प्रमुख बैंकों और NBFCs के माध्यम से वर्किंग कैपिटल, माल स्टॉक और व्यापार विस्तार के लिए आसान लोन विकल्प।'
+  }
+};
+
 export function ProductPageTemplate({
   title,
   badge,
@@ -55,6 +86,13 @@ export function ProductPageTemplate({
   productTypeParam,
   image
 }: ProductPageProps) {
+  const { isHi } = useLanguage();
+  const hiMap = isHi ? PRODUCT_TITLE_HI[title] : undefined;
+  const displayTitle = hiMap ? hiMap.title : title;
+  const displayBadge = hiMap ? hiMap.badge : badge;
+  const displayHeadline = hiMap ? hiMap.headline : heroHeadline;
+  const displaySub = hiMap ? hiMap.sub : heroSubheadline;
+
   return (
     <div className="flex flex-col">
       {/* Product Hero */}
@@ -63,13 +101,13 @@ export function ProductPageTemplate({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-500/20 text-accent-400 text-xs font-semibold mb-4 border border-accent-500/30">
-                <CheckCircle2 className="w-3.5 h-3.5" /> {badge}
+                <CheckCircle2 className="w-3.5 h-3.5" /> {displayBadge}
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                {heroHeadline}
+                {displayHeadline}
               </h1>
               <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
-                {heroSubheadline}
+                {displaySub}
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
@@ -77,33 +115,33 @@ export function ProductPageTemplate({
                   href={`/apply?product=${productTypeParam}`}
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white font-bold text-sm shadow-xl shadow-accent-600/30 transition-all hover:-translate-y-0.5"
                 >
-                  <span>Apply for {title}</span>
+                  <span>{isHi ? `${displayTitle} के लिए आवेदन करें` : `Apply for ${title}`}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="#calculator"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/20 transition-all"
                 >
-                  <span>Calculate Monthly EMI</span>
+                  <span>{isHi ? 'मासिक EMI की गणना करें' : 'Calculate Monthly EMI'}</span>
                 </a>
               </div>
 
               {/* Quick Metrics Bar */}
               <div className="mt-8 pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div>
-                  <span className="block text-[11px] text-slate-400">Available Limits</span>
+                  <span className="block text-[11px] text-slate-400">{isHi ? 'उपलब्ध सीमा' : 'Available Limits'}</span>
                   <span className="text-base sm:text-lg font-bold text-white">{loanRange}</span>
                 </div>
                 <div>
-                  <span className="block text-[11px] text-slate-400">Indicative Rate</span>
+                  <span className="block text-[11px] text-slate-400">{isHi ? 'सांकेतिक ब्याज दर' : 'Indicative Rate'}</span>
                   <span className="text-base sm:text-lg font-bold text-accent-400">{indicativeRoi}</span>
                 </div>
                 <div>
-                  <span className="block text-[11px] text-slate-400">Flexible Tenure</span>
+                  <span className="block text-[11px] text-slate-400">{isHi ? 'लचीली अवधि' : 'Flexible Tenure'}</span>
                   <span className="text-base sm:text-lg font-bold text-white">{tenureRange}</span>
                 </div>
                 <div>
-                  <span className="block text-[11px] text-slate-400">Est. Turnaround</span>
+                  <span className="block text-[11px] text-slate-400">{isHi ? 'अनुमानित समय' : 'Est. Turnaround'}</span>
                   <span className="text-base sm:text-lg font-bold text-white">{processingTime}</span>
                 </div>
               </div>
@@ -115,15 +153,17 @@ export function ProductPageTemplate({
                 <div className="rounded-3xl overflow-hidden border border-white/20 shadow-2xl relative">
                   <img
                     src={image}
-                    alt={title}
+                    alt={displayTitle}
                     className="w-full h-64 sm:h-80 object-cover object-center brightness-90"
                     loading="eager"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-950/70 via-transparent to-transparent pointer-events-none" />
                   <div className="absolute bottom-4 left-4 right-4 bg-brand-950/80 backdrop-blur-md border border-white/15 p-3 rounded-2xl text-xs flex items-center justify-between">
                     <div>
-                      <span className="font-bold text-white block">{title}</span>
-                      <span className="text-[10px] text-slate-300">Facilitated Across Bihar</span>
+                      <span className="font-bold text-white block">{displayTitle}</span>
+                      <span className="text-[10px] text-slate-300">
+                        {isHi ? 'पूरे बिहार में उपलब्ध' : 'Facilitated Across Bihar'}
+                      </span>
                     </div>
                     <span className="text-xs font-bold text-accent-400 bg-accent-500/20 px-2.5 py-1 rounded-lg">
                       {loanRange}
@@ -141,7 +181,15 @@ export function ProductPageTemplate({
         <div className="max-w-7xl mx-auto flex items-center gap-2 justify-center text-center">
           <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
           <span>
-            <strong>Indicative Terms:</strong> Interest rates, sanction limits, and processing timelines are determined strictly by associated institutional Banks & NBFCs according to individual financial evaluation. We are an authorized DSA intermediary.
+            {isHi ? (
+              <>
+                <strong>सांकेतिक शर्तें:</strong> ब्याज दर, लोन सीमा और समय केवल सांकेतिक हैं तथा अंतिम निर्णय सहयोगी बैंकों/NBFCs के मूल्यांकन पर निर्भर करता है। हम एक अधिकृत DSA हैं।
+              </>
+            ) : (
+              <>
+                <strong>Indicative Terms:</strong> Interest rates, sanction limits, and processing timelines are determined strictly by associated institutional Banks & NBFCs according to individual financial evaluation. We are an authorized DSA intermediary.
+              </>
+            )}
           </span>
         </div>
       </div>
@@ -152,10 +200,10 @@ export function ProductPageTemplate({
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
             <div className="lg:col-span-2 space-y-6">
               <span className="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-3 py-1 rounded-full">
-                Product Details
+                {isHi ? 'उत्पाद विवरण' : 'Product Details'}
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-tight">
-                Understanding the {title} Structure
+                {isHi ? `${displayTitle} की मुख्य जानकारी` : `Understanding the ${title} Structure`}
               </h2>
               <div className="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
                 {productExplanation.map((paragraph, idx) => (
@@ -165,7 +213,9 @@ export function ProductPageTemplate({
 
               {/* Key Features */}
               <div className="pt-4">
-                <h3 className="text-lg font-bold text-brand-900 mb-4">Key Advantages & Features:</h3>
+                <h3 className="text-lg font-bold text-brand-900 mb-4">
+                  {isHi ? 'मुख्य लाभ एवं विशेषताएं:' : 'Key Advantages & Features:'}
+                </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {features.map((feat, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs sm:text-sm text-slate-700">
@@ -180,9 +230,11 @@ export function ProductPageTemplate({
             {/* Suitability Box */}
             <div className="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200 h-fit space-y-5">
               <div>
-                <h3 className="text-base font-bold text-brand-900 mb-2">Ideal For Business Types:</h3>
+                <h3 className="text-base font-bold text-brand-900 mb-2">
+                  {isHi ? 'किस तरह के व्यापार के लिए उपयुक्त:' : 'Ideal For Business Types:'}
+                </h3>
                 <p className="text-xs text-slate-500 mb-4">
-                  Businesses across Bihar that commonly utilize this facility:
+                  {isHi ? 'बिहार के प्रमुख व्यवसाय जो इस लोन का उपयोग करते हैं:' : 'Businesses across Bihar that commonly utilize this facility:'}
                 </p>
                 <ul className="space-y-2.5 text-xs text-slate-700">
                   {bestSuitedFor.map((item, idx) => (
@@ -195,9 +247,13 @@ export function ProductPageTemplate({
               </div>
 
               <div className="p-4 bg-brand-900 text-white rounded-2xl text-xs space-y-2">
-                <span className="font-bold text-accent-400 block">DSA Facilitation Benefit:</span>
+                <span className="font-bold text-accent-400 block">
+                  {isHi ? 'DSA सहायता का लाभ:' : 'DSA Facilitation Benefit:'}
+                </span>
                 <p className="text-slate-300 leading-relaxed text-[11px]">
-                  Our established Pan-Bihar network allows us to match your profile directly with credit underwriters who understand regional trade and manufacturing cycles.
+                  {isHi
+                    ? 'हमारा पैन-बिहार नेटवर्क आपकी फाइल को उन क्रेडिट अधिकारियों तक पहुंचाता है जो स्थानीय व्यापार की जरूरतों को समझते हैं।'
+                    : 'Our established Pan-Bihar network allows us to match your profile directly with credit underwriters who understand regional trade and manufacturing cycles.'}
                 </p>
               </div>
 
@@ -205,7 +261,7 @@ export function ProductPageTemplate({
                 href={`/apply?product=${productTypeParam}`}
                 className="w-full py-3 rounded-xl bg-accent-600 hover:bg-accent-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-colors"
               >
-                <span>Check Your Eligibility</span>
+                <span>{isHi ? 'अपनी पात्रता जांचें' : 'Check Your Eligibility'}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -218,13 +274,15 @@ export function ProductPageTemplate({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-3 py-1 rounded-full">
-              Evaluation Criteria
+              {isHi ? 'मूल्यांकन मापदंड' : 'Evaluation Criteria'}
             </span>
             <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-tight">
-              Indicative Eligibility & Document Checklist
+              {isHi ? 'सांकेतिक पात्रता एवं आवश्यक दस्तावेज़' : 'Indicative Eligibility & Document Checklist'}
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-slate-600">
-              Clear parameters institutional lenders evaluate. Requirements may vary across partner institutions.
+              {isHi
+                ? 'बैंकों द्वारा जांचे जाने वाले प्रमुख बिंदु। सहयोगी संस्थानों के अनुसार शर्तें भिन्न हो सकती हैं।'
+                : 'Clear parameters institutional lenders evaluate. Requirements may vary across partner institutions.'}
             </p>
           </div>
 
@@ -235,7 +293,9 @@ export function ProductPageTemplate({
                 <div className="w-9 h-9 rounded-xl bg-brand-50 flex items-center justify-center text-accent-600 font-bold">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold">Indicative Eligibility Parameters</h3>
+                <h3 className="text-lg font-bold">
+                  {isHi ? 'सांकेतिक पात्रता मानदंड' : 'Indicative Eligibility Parameters'}
+                </h3>
               </div>
               <ul className="space-y-3.5 text-xs sm:text-sm text-slate-700">
                 {eligibilityCriteria.map((item, idx) => (
@@ -246,7 +306,9 @@ export function ProductPageTemplate({
                 ))}
               </ul>
               <p className="mt-6 pt-4 border-t border-slate-100 text-[11px] text-slate-400 italic">
-                * Note: Meeting indicative criteria does not constitute automatic approval. Final decision rests with the lender.
+                {isHi
+                  ? '* नोट: पात्रता मानदंड पूरे करने का अर्थ स्वतः स्वीकृति नहीं है। अंतिम निर्णय संबंधित बैंक का होता है।'
+                  : '* Note: Meeting indicative criteria does not constitute automatic approval. Final decision rests with the lender.'}
               </p>
             </div>
 
@@ -256,7 +318,9 @@ export function ProductPageTemplate({
                 <div className="w-9 h-9 rounded-xl bg-brand-50 flex items-center justify-center text-accent-600 font-bold">
                   <FileText className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold">Standard Documentation Required</h3>
+                <h3 className="text-lg font-bold">
+                  {isHi ? 'आवश्यक दस्तावेज़ सूची' : 'Standard Documentation Required'}
+                </h3>
               </div>
 
               <div className="space-y-4">
@@ -283,10 +347,12 @@ export function ProductPageTemplate({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-tight">
-              Estimate Your Monthly EMI
+              {isHi ? 'अपनी मासिक EMI की गणना करें' : 'Estimate Your Monthly EMI'}
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-slate-600">
-              Calculate projected monthly repayments for {title} options between ₹10 Lakh and ₹1 Crore.
+              {isHi
+                ? `${displayTitle} के लिए ₹10 लाख से ₹1 करोड़ तक की अनुमानित मासिक किस्त की गणना करें।`
+                : `Calculate projected monthly repayments for ${title} options between ₹10 Lakh and ₹1 Crore.`}
             </p>
           </div>
           <EmiCalculator initialAmount={2500000} initialRate={13.0} initialTenure={36} />
@@ -298,7 +364,7 @@ export function ProductPageTemplate({
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-tight">
-              Frequently Asked Questions: {title}
+              {isHi ? `अक्सर पूछे जाने वाले सवाल: ${displayTitle}` : `Frequently Asked Questions: ${title}`}
             </h2>
           </div>
           <FaqAccordion items={faqs} />
@@ -309,17 +375,19 @@ export function ProductPageTemplate({
       <section className="py-12 bg-brand-950 text-white text-center">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <h2 className="text-2xl sm:text-3xl font-bold">
-            Ready to Explore {title} Options in Bihar?
+            {isHi ? `क्या आप बिहार में ${displayTitle} लेना चाहते हैं?` : `Ready to Explore ${title} Options in Bihar?`}
           </h2>
           <p className="text-sm text-slate-300">
-            Submit your basic details online and our dedicated advisory team will guide you through associated bank & NBFC options.
+            {isHi
+              ? 'ऑनलाइन अपनी जानकारी सबमिट करें और हमारी विशेषज्ञ टीम आपको उपयुक्त बैंक और NBFC विकल्पों में मार्गदर्शन करेगी।'
+              : 'Submit your basic details online and our dedicated advisory team will guide you through associated bank & NBFC options.'}
           </p>
           <div className="pt-2">
             <Link
               href={`/apply?product=${productTypeParam}`}
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white font-bold text-sm shadow-xl shadow-accent-600/30 transition-all"
             >
-              <span>Start Your Application</span>
+              <span>{isHi ? 'अपना आवेदन शुरू करें' : 'Start Your Application'}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

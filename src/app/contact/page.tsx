@@ -13,10 +13,11 @@ import {
   AlertCircle 
 } from 'lucide-react';
 import { COMPANY_CONFIG } from '@/lib/config';
+import { T } from '@/components/BilingualText';
 
 export const metadata: Metadata = {
-  title: `Contact Us & Gaya Office | ${COMPANY_CONFIG.name}`,
-  description: `Contact ${COMPANY_CONFIG.name} headquarters in Gaya or our Patna office. Phone, WhatsApp, email, and location details for business loan assistance in Bihar.`,
+  title: `Contact Us | ${COMPANY_CONFIG.name}`,
+  description: `Contact ${COMPANY_CONFIG.name} for Pan-Bihar business loan assistance. Phone, WhatsApp, email, and office details.`,
 };
 
 export default function ContactPage() {
@@ -27,13 +28,16 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-400 bg-accent-500/20 px-3 py-1 rounded-full border border-accent-500/30">
-              Get In Touch
+              <T en="Get In Touch" hi="संपर्क करें" />
             </span>
             <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-              Connect With Our Business Finance Team
+              <T en="Connect With Our Business Finance Team" hi="हमारी बिज़नेस फाइनेंस टीम से जुड़ें" />
             </h1>
             <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
-              Have questions regarding business loan options, documentation criteria, or our Bihar-wide DSA services? Reach out directly to our loan specialists.
+              <T
+                en="Have questions regarding business loan options, documentation criteria, or our Bihar-wide DSA services? Reach out directly to our loan specialists."
+                hi="क्या आपके पास बिज़नेस लोन विकल्पों, दस्तावेजों या पूरे बिहार में हमारी सेवाओं से जुड़े कोई सवाल हैं? सीधे हमारे विशेषज्ञों से संपर्क करें।"
+              />
             </p>
           </div>
         </div>

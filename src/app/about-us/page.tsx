@@ -14,10 +14,11 @@ import {
   Mail 
 } from 'lucide-react';
 import { COMPANY_CONFIG } from '@/lib/config';
+import { T } from '@/components/BilingualText';
 
 export const metadata: Metadata = {
   title: `About Us | ${COMPANY_CONFIG.name} - Bihar's Business Loan Facilitator`,
-  description: `Learn about ${COMPANY_CONFIG.name}, headquartered in Gaya, Bihar. An authorized Direct Selling Agent (DSA) facilitating commercial business loans from ₹10L to ₹1 Crore.`,
+  description: `Learn about ${COMPANY_CONFIG.name}, operating across Bihar. An authorized Direct Selling Agent (DSA) facilitating commercial business loans from ₹10L to ₹1 Crore.`,
 };
 
 export default function AboutUsPage() {
@@ -28,13 +29,16 @@ export default function AboutUsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-400 bg-accent-500/20 px-3 py-1 rounded-full border border-accent-500/30">
-              Pan-Bihar Operations
+              <T en="Pan-Bihar Operations" hi="पैन-बिहार कार्यक्षेत्र" />
             </span>
             <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Rooted in Bihar. Dedicated to Enterprise Growth.
+              <T en="Rooted in Bihar. Dedicated to Enterprise Growth." hi="बिहार की जड़ों से जुड़ा। व्यापारिक विकास के लिए समर्पित।" />
             </h1>
             <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
-              We operate as a professional Direct Selling Agent (DSA) bridging Bihar&apos;s ambitious small and medium enterprises with leading institutional Banks and NBFCs across India.
+              <T
+                en="We operate as a professional Direct Selling Agent (DSA) bridging Bihar's ambitious small and medium enterprises with leading institutional Banks and NBFCs across India."
+                hi="हम एक पेशेवर डायरेक्ट सेलिंग एजेंट (DSA) हैं जो बिहार के छोटे और मध्यम उद्यमों को भारत के प्रमुख बैंकों और NBFCs से जोड़ते हैं।"
+              />
             </p>
           </div>
         </div>
@@ -45,37 +49,54 @@ export default function AboutUsPage() {
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center">
           <ShieldCheck className="w-4 h-4 text-accent-600 shrink-0" />
           <span>
-            <strong>Official Intermediary Disclosure:</strong> {COMPANY_CONFIG.name} is a financial intermediary / DSA channel partner. We are NOT a bank or NBFC. We do not provide credit directly. All loan assessments and approvals are conducted solely by our associated RBI-regulated lenders.
+            <T
+              en={<><strong>Official Intermediary Disclosure:</strong> {COMPANY_CONFIG.name} is a financial intermediary / DSA channel partner. We are NOT a bank or NBFC. We do not provide credit directly. All loan assessments and approvals are conducted solely by our associated RBI-regulated lenders.</>}
+              hi={<><strong>आधिकारिक मध्यस्थ सूचना:</strong> {COMPANY_CONFIG.name} एक वित्तीय मध्यस्थ / DSA चैनल पार्टनर है। हम बैंक या NBFC नहीं हैं और सीधे लोन नहीं देते हैं। सभी लोन मूल्यांकन और स्वीकृति हमारे सहयोगी RBI-पंजीकृत बैंकों द्वारा किए जाते हैं।</>}
+            />
           </span>
         </div>
       </div>
 
       {/* Main Content */}
-      <section className="py-16 sm:py-24 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <span className="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-3 py-1 rounded-full">
-                Our Story & Mission
+                <T en="Our Story & Mission" hi="हमारा उद्देश्य" />
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-tight">
-                Addressing the MSME Credit Gap Across Bihar
+                <T en="Addressing the MSME Credit Gap Across Bihar" hi="बिहार भर में MSME क्रेडिट की कमी को दूर करना" />
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Headquartered at Rai Kashinath More in Gaya with coordination facilities on Fraser Road, Patna, {COMPANY_CONFIG.name} was established with a clear mandate: to help regional entrepreneurs access formal institutional credit without confusion, unnecessary bureaucracy, or deceptive promises.
+                <T
+                  en={`Headquartered at Rai Kashinath More in Gaya with coordination facilities on Fraser Road, Patna, ${COMPANY_CONFIG.name} was established with a clear mandate: to help regional entrepreneurs access formal institutional credit without confusion, unnecessary bureaucracy, or deceptive promises.`}
+                  hi={`बिहार में मजबूत उपस्थिति के साथ ${COMPANY_CONFIG.name} की स्थापना एक स्पष्ट उद्देश्य से की गई थी: क्षेत्रीय व्यापारियों को बिना किसी भ्रम, जटिल प्रक्रिया या झूठे वादों के औपचारिक बैंक लोन दिलाने में सहायता करना।`}
+                />
               </p>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Entrepreneurs across Bihar often face credit hurdles not due to poor business fundamentals, but because of improper documentation, mismatch between GST and banking credits, or applying at institutional branches whose underwriting parameters do not fit their trade profile. We bring clarity and structured packaging to every loan dossier.
+                <T
+                  en="Entrepreneurs across Bihar often face credit hurdles not due to poor business fundamentals, but because of improper documentation, mismatch between GST and banking credits, or applying at institutional branches whose underwriting parameters do not fit their trade profile. We bring clarity and structured packaging to every loan dossier."
+                  hi="बिहार के व्यापारियों को अक्सर ऋण में परेशानी खराब व्यापार की वजह से नहीं, बल्कि अधूरे दस्तावेजों, GST और बैंक स्टेटमेंट के मिलान न होने या गलत बैंक में आवेदन करने के कारण होती है। हम हर फाइल को व्यवस्थित तरीके से तैयार करते हैं।"
+                />
               </p>
 
               <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                  <h4 className="font-bold text-brand-900 text-sm mb-1">Zero Upfront Charges</h4>
-                  <p className="text-xs text-slate-500">We never ask borrowers for advance consultancy or registration cash.</p>
+                  <h4 className="font-bold text-brand-900 text-sm mb-1">
+                    <T en="Zero Upfront Charges" hi="जीरो अग्रिम शुल्क" />
+                  </h4>
+                  <p className="text-xs text-slate-500">
+                    <T en="We never ask borrowers for advance consultancy or registration cash." hi="हम ग्राहकों से कभी भी अग्रिम सलाह या रजिस्ट्रेशन शुल्क नहीं लेते।" />
+                  </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                  <h4 className="font-bold text-brand-900 text-sm mb-1">Statewide Reach</h4>
-                  <p className="text-xs text-slate-500">Doorstep document assistance across all 38 Bihar districts.</p>
+                  <h4 className="font-bold text-brand-900 text-sm mb-1">
+                    <T en="Statewide Reach" hi="पूरे राज्य में पहुंच" />
+                  </h4>
+                  <p className="text-xs text-slate-500">
+                    <T en="Doorstep document assistance across all 38 Bihar districts." hi="बिहार के सभी 38 जिलों में डोरस्टेप दस्तावेज़ सहायता।" />
+                  </p>
                 </div>
               </div>
             </div>

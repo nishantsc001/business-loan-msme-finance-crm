@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Clock, ArrowRight, BookOpen, Building2 } from 'lucide-react';
 import { getAllBlogPosts } from '@/lib/db';
 import { COMPANY_CONFIG } from '@/lib/config';
+import { T } from '@/components/BilingualText';
 
 export const metadata: Metadata = {
   title: `Business Finance Guides & MSME Insights | ${COMPANY_CONFIG.name}`,
@@ -19,19 +20,22 @@ export default async function BlogIndexPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-400 bg-accent-500/20 px-3 py-1 rounded-full border border-accent-500/30">
-              Knowledge Hub
+              <T en="Knowledge Hub" hi="ज्ञान एवं गाइड्स" />
             </span>
             <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-              Bihar MSME Business Finance Guides
+              <T en="Bihar MSME Business Finance Guides" hi="बिहार MSME बिज़नेस फाइनेंस गाइड्स" />
             </h1>
             <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
-              In-depth articles to help enterprise owners, factory operators, and traders navigate institutional loan documentation, banking ratios, and credit underwriting.
+              <T
+                en="In-depth articles to help enterprise owners, factory operators, and traders navigate institutional loan documentation, banking ratios, and credit underwriting."
+                hi="उद्यमियों, मिल मालिकों और व्यापारियों को लोन दस्तावेज़, बैंकिंग रेशियो और पात्रता समझने में मदद करने वाले उपयोगी लेख।"
+              />
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-16 sm:py-24 bg-slate-50">
+      <section className="py-12 sm:py-16 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {posts.map((post) => (

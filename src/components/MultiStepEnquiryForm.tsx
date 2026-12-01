@@ -20,10 +20,12 @@ import {
 } from 'lucide-react';
 import { BIHAR_DISTRICTS, BUSINESS_TYPES } from '@/lib/bihar-data';
 import { LoanProductType, BusinessConstitution } from '@/lib/types';
+import { useLanguage } from './LanguageContext';
 
 export function MultiStepEnquiryForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { isHi } = useLanguage();
 
   // Current active step (1 to 5)
   const [currentStep, setCurrentStep] = useState<number>(1);
@@ -214,14 +216,14 @@ export function MultiStepEnquiryForm() {
       <div className="bg-brand-950 text-white p-6 sm:p-8">
         <div className="flex items-center justify-between mb-4">
           <span className="text-xs font-bold text-accent-400 uppercase tracking-wider">
-            Step {currentStep} of 5
+            {isHi ? `चरण ${currentStep} / 5` : `Step ${currentStep} of 5`}
           </span>
           <span className="text-xs text-slate-300 font-medium">
-            {currentStep === 1 && "Personal & Contact Information"}
-            {currentStep === 2 && "Business & Enterprise Profile"}
-            {currentStep === 3 && "Loan Requirements (₹10L - ₹1 Crore)"}
-            {currentStep === 4 && "Financial Profile & Collateral"}
-            {currentStep === 5 && "Consent & Compliance Verification"}
+            {currentStep === 1 && (isHi ? "व्यक्तिगत एवं संपर्क जानकारी" : "Personal & Contact Information")}
+            {currentStep === 2 && (isHi ? "व्यापार एवं उद्यम विवरण" : "Business & Enterprise Profile")}
+            {currentStep === 3 && (isHi ? "लोन आवश्यकता (₹10L - ₹1 करोड़)" : "Loan Requirements (₹10L - ₹1 Crore)")}
+            {currentStep === 4 && (isHi ? "वित्तीय स्थिति एवं प्रॉपर्टी" : "Financial Profile & Collateral")}
+            {currentStep === 5 && (isHi ? "सहमति एवं सत्यापन" : "Consent & Compliance Verification")}
           </span>
         </div>
 
@@ -782,31 +784,39 @@ export function MultiStepEnquiryForm() {
         {currentStep === 5 && (
           <div className="space-y-6 animate-in fade-in duration-200">
             <div className="border-b border-slate-100 pb-4">
-              <h3 className="text-lg font-bold text-brand-900">Application Consent & Disclosure</h3>
+              <h3 className="text-lg font-bold text-brand-900">
+                {isHi ? 'आवेदन सहमति एवं प्रकटीकरण' : 'Application Consent & Disclosure'}
+              </h3>
               <p className="text-xs text-slate-500 mt-1">
-                Please review statutory intermediary terms and confirm your consent.
+                {isHi
+                  ? 'कृपया वैधानिक नियम पढ़ें और अपनी सहमति की पुष्टि करें।'
+                  : 'Please review statutory intermediary terms and confirm your consent.'}
               </p>
             </div>
 
             {/* Summary Review Card */}
             <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 text-xs space-y-2.5">
-              <span className="font-bold text-brand-900 block text-sm">Application Summary:</span>
+              <span className="font-bold text-brand-900 block text-sm">
+                {isHi ? 'आवेदन सारांश:' : 'Application Summary:'}
+              </span>
               <div className="grid grid-cols-2 gap-2 text-slate-600">
                 <div>
-                  <span className="text-slate-400 block">Applicant:</span>
+                  <span className="text-slate-400 block">{isHi ? 'आवेदक:' : 'Applicant:'}</span>
                   <span className="font-semibold text-slate-800">{formData.fullName}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block">Business:</span>
+                  <span className="text-slate-400 block">{isHi ? 'व्यापार का नाम:' : 'Business:'}</span>
                   <span className="font-semibold text-slate-800">{formData.businessName}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block">District:</span>
+                  <span className="text-slate-400 block">{isHi ? 'जिला:' : 'District:'}</span>
                   <span className="font-semibold text-slate-800">{formData.district}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block">Required Funding:</span>
-                  <span className="font-bold text-accent-700">₹{formData.requiredAmountLakhs} Lakhs</span>
+                  <span className="text-slate-400 block">{isHi ? 'आवश्यक लोन राशि:' : 'Required Funding:'}</span>
+                  <span className="font-bold text-accent-700">
+                    {formData.requiredAmountLakhs >= 100 ? (isHi ? '₹1 करोड़' : '₹1 Crore') : `₹${formData.requiredAmountLakhs} ${isHi ? 'लाख' : 'Lakhs'}`}
+                  </span>
                 </div>
               </div>
             </div>
@@ -822,7 +832,13 @@ export function MultiStepEnquiryForm() {
                   className="w-4 h-4 mt-0.5 rounded text-accent-600 focus:ring-accent-500 shrink-0"
                 />
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  I hereby authorize <strong>Pragati Business Finance</strong> and its representatives to contact me via Phone, WhatsApp, SMS, or Email regarding this commercial business loan enquiry. (Required)
+                  {isHi
+                    ? 'मैं प्रगति बिज़नेस फाइनेंस और उसके प्रतिनिधियों को इस बिज़नेस लोन पूछताछ के संबंध में फोन, व्हाट्सएप, SMS या ईमेल द्वारा संपर्क करने की अनुमति देता/देती हूँ। (अनिवार्य)'
+                    : (
+                      <>
+                        I hereby authorize <strong>Pragati Business Finance</strong> and its representatives to contact me via Phone, WhatsApp, SMS, or Email regarding this commercial business loan enquiry. (Required)
+                      </>
+                    )}
                 </span>
               </label>
 
@@ -835,7 +851,9 @@ export function MultiStepEnquiryForm() {
                   className="w-4 h-4 mt-0.5 rounded text-accent-600 focus:ring-accent-500 shrink-0"
                 />
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  I grant permission to share my submitted business and financial information with associated RBI-regulated Banks and NBFCs exclusively for evaluating my credit eligibility. I understand Pragati Business Finance is a DSA intermediary and not a direct lender. (Required)
+                  {isHi
+                    ? 'मैं अपनी व्यावसायिक और वित्तीय जानकारी केवल लोन पात्रता मूल्यांकन के लिए सहयोगी RBI-पंजीकृत बैंकों और NBFCs के साथ साझा करने की अनुमति देता/देती हूँ। मैं समझता हूँ कि प्रगति बिज़नेस फाइनेंस एक DSA मध्यस्थ है और प्रत्यक्ष ऋणदाता नहीं है। (अनिवार्य)'
+                    : 'I grant permission to share my submitted business and financial information with associated RBI-regulated Banks and NBFCs exclusively for evaluating my credit eligibility. I understand Pragati Business Finance is a DSA intermediary and not a direct lender. (Required)'}
                 </span>
               </label>
             </div>
@@ -844,10 +862,14 @@ export function MultiStepEnquiryForm() {
             <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1.5">
               <div className="flex items-center gap-2 font-bold text-amber-950">
                 <Lock className="w-4 h-4 text-amber-600" />
-                <span>Security Notice: We Never Ask for Sensitive Credentials</span>
+                <span>
+                  {isHi ? 'सुरक्षा सूचना: हम कभी भी संवेदनशील जानकारी नहीं मांगते' : 'Security Notice: We Never Ask for Sensitive Credentials'}
+                </span>
               </div>
               <p className="leading-relaxed text-[11px] text-amber-800">
-                We will NEVER request your internet banking passwords, ATM PINs, or bank verification OTPs. We do NOT collect advance fees or cash deposits for loan processing.
+                {isHi
+                  ? 'हम कभी भी इंटरनेट बैंकिंग पासवर्ड, ATM पिन या बैंक OTP नहीं मांगते हैं। लोन प्रोसेसिंग के नाम पर कोई अग्रिम नकद शुल्क नहीं लिया जाता।'
+                  : 'We will NEVER request your internet banking passwords, ATM PINs, or bank verification OTPs. We do NOT collect advance fees or cash deposits for loan processing.'}
               </p>
             </div>
           </div>
@@ -863,7 +885,7 @@ export function MultiStepEnquiryForm() {
               className="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back</span>
+              <span>{isHi ? 'पिछला' : 'Back'}</span>
             </button>
           ) : (
             <div />
@@ -875,7 +897,7 @@ export function MultiStepEnquiryForm() {
               onClick={handleNext}
               className="px-7 py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all hover:-translate-y-0.5"
             >
-              <span>Continue to Step {currentStep + 1}</span>
+              <span>{isHi ? `चरण ${currentStep + 1} पर आगे बढ़ें` : `Continue to Step ${currentStep + 1}`}</span>
               <ArrowRight className="w-4 h-4 text-accent-400" />
             </button>
           ) : (
@@ -887,11 +909,11 @@ export function MultiStepEnquiryForm() {
               {submitting ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Submitting Application...</span>
+                  <span>{isHi ? 'आवेदन सबमिट हो रहा है...' : 'Submitting Application...'}</span>
                 </>
               ) : (
                 <>
-                  <span>Submit Business Loan Enquiry</span>
+                  <span>{isHi ? 'बिज़नेस लोन आवेदन सबमिट करें' : 'Submit Business Loan Enquiry'}</span>
                   <Check className="w-4 h-4" />
                 </>
               )}

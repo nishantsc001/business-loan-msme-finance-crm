@@ -1,8 +1,12 @@
+'use client';
+
 import React from 'react';
 import { TestimonialItem } from '@/lib/types';
 import { Quote, CheckCircle, MapPin, Building } from 'lucide-react';
+import { useLanguage } from './LanguageContext';
 
 export function TestimonialsSection({ testimonials }: { testimonials: TestimonialItem[] }) {
+  const { isHi } = useLanguage();
   // Only display section if genuine permissioned testimonials exist
   const validTestimonials = testimonials.filter(t => t.isActive && t.isPermissioned);
 
@@ -15,13 +19,16 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-50 text-accent-700 text-xs font-semibold mb-3">
-            <CheckCircle className="w-3.5 h-3.5" /> Verified Business Client Feedback
+            <CheckCircle className="w-3.5 h-3.5" />
+            <span>{isHi ? 'सत्यापित ग्राहक अनुभव' : 'Verified Business Client Feedback'}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-tight">
-            Trusted by Commercial Enterprises in Bihar
+            {isHi ? 'बिहार के प्रमुख व्यापारियों का भरोसा' : 'Trusted by Commercial Enterprises in Bihar'}
           </h2>
           <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-            Real feedback from MSME entrepreneurs, mill owners, and distributors whom we assisted through their institutional loan application process.
+            {isHi
+              ? 'MSME उद्यमियों, मिल मालिकों और थोक वितरकों की वास्तविक प्रतिक्रिया जिनकी हमने लोन आवेदन प्रक्रिया में सहायता की।'
+              : 'Real feedback from MSME entrepreneurs, mill owners, and distributors whom we assisted through their institutional loan application process.'}
           </p>
         </div>
 
@@ -53,10 +60,10 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
 
                 <div className="text-right">
                   <span className="inline-block text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
-                    Facilitated Facility
+                    {isHi ? 'स्वीकृत सुविधा' : 'Facilitated Facility'}
                   </span>
                   <p className="text-xs font-bold text-accent-700">
-                    ₹{item.sanctionAmountLakhs} Lakhs
+                    ₹{item.sanctionAmountLakhs} {isHi ? 'लाख' : 'Lakhs'}
                   </p>
                   <p className="text-[10px] text-slate-400">{item.loanProduct}</p>
                 </div>
@@ -67,7 +74,9 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
 
         <div className="mt-8 text-center">
           <p className="text-xs text-slate-500">
-            * Client feedback published with documented permission. Sanction terms vary according to individual financial assessment by associated institutional lenders.
+            {isHi
+              ? '* ग्राहक की लिखित अनुमति से प्रकाशित। अंतिम लोन शर्तें संबंधित बैंक/NBFC के वित्तीय मूल्यांकन पर निर्भर करती हैं।'
+              : '* Client feedback published with documented permission. Sanction terms vary according to individual financial assessment by associated institutional lenders.'}
           </p>
         </div>
       </div>
