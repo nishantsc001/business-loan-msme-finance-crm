@@ -70,7 +70,7 @@ export default async function HomePage() {
   return (
     <div className="flex flex-col">
       {/* SECTION B – HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 text-white pt-14 pb-16 sm:pt-20 sm:pb-28">
+      <section className="relative overflow-hidden bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 text-white pt-10 pb-12 sm:pt-16 sm:pb-20">
         {/* Subtle decorative glow circles */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-accent-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-10 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -82,7 +82,7 @@ export default async function HomePage() {
               {/* Status Pill */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-slate-200 mb-6">
                 <span className="w-2 h-2 rounded-full bg-accent-400 animate-pulse" />
-                <span>Direct Selling Agent (DSA) • Headquarters: Gaya, Bihar</span>
+                <span>Direct Selling Agent (DSA) • Pan-Bihar Coverage</span>
               </div>
 
               {/* Main Headline */}
@@ -110,7 +110,7 @@ export default async function HomePage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm sm:text-base border border-white/20 backdrop-blur-sm transition-all"
                 >
                   <Phone className="w-4 h-4 text-accent-400" />
-                  <span>Talk to Our Team in Gaya</span>
+                  <span>Talk to Our Advisory Team</span>
                 </Link>
               </div>
 
@@ -155,13 +155,13 @@ export default async function HomePage() {
                 {/* Floating Badge 2 - Bottom Content */}
                 <div className="absolute bottom-4 left-4 right-4 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl text-xs space-y-1.5 shadow-xl">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-white text-sm">Gaya Operational Hub</span>
+                    <span className="font-bold text-white text-sm">Pan-Bihar Operational Network</span>
                     <span className="text-[10px] uppercase font-bold text-accent-400 bg-accent-500/20 px-2 py-0.5 rounded">
                       Direct Selling Agent
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-200 leading-snug">
-                    Assisting manufacturers, rice mills, wholesalers, and traders across Patna, Gaya, Muzaffarpur, and all 38 Bihar districts.
+                    Assisting manufacturers, rice mills, wholesalers, and traders across all 38 districts of Bihar.
                   </p>
                 </div>
               </div>
@@ -181,9 +181,9 @@ export default async function HomePage() {
       </div>
 
       {/* SECTION C – LOAN PRODUCTS */}
-      <section className="py-16 sm:py-24 bg-white" id="products">
+      <section className="py-12 sm:py-16 bg-white" id="products">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-3 py-1 rounded-full">
               Structured Funding Options
             </span>
@@ -217,9 +217,9 @@ export default async function HomePage() {
       </section>
 
       {/* SECTION D – HOW IT WORKS */}
-      <section className="py-16 sm:py-24 bg-slate-50 border-y border-slate-200">
+      <section className="py-12 sm:py-16 bg-slate-50 border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-3 py-1 rounded-full">
               Transparent 4-Step Process
             </span>
@@ -231,7 +231,7 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 sm:gap-8 relative">
             {/* Step 1 */}
             <div className="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm relative flex flex-col">
               <div className="w-12 h-12 rounded-2xl bg-brand-900 text-white font-black text-lg flex items-center justify-center mb-5 shadow-md">
@@ -239,7 +239,7 @@ export default async function HomePage() {
               </div>
               <h3 className="text-base font-bold text-brand-900 mb-2">Submit Your Enquiry</h3>
               <p className="text-xs text-slate-600 leading-relaxed flex-1">
-                Share your basic business information, required funding amount (₹10L - ₹50L), and contact details through our secure portal.
+                Share your basic business information, required funding amount (₹10L - ₹1 Crore), and contact details through our secure portal.
               </p>
               <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] text-accent-700 font-semibold flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Takes only 2 minutes
@@ -292,7 +292,7 @@ export default async function HomePage() {
       </section>
 
       {/* SECTION E – WHY CHOOSE US */}
-      <section className="py-16 sm:py-24 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -348,9 +348,9 @@ export default async function HomePage() {
                     <MapPin className="w-5 h-5 text-accent-600" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-brand-900">Bihar-Wide Service Coverage from Gaya</h4>
+                    <h4 className="text-sm font-bold text-brand-900">Pan-Bihar Service Coverage</h4>
                     <p className="text-xs text-slate-600 leading-relaxed mt-0.5">
-                      Headquartered at Gaya with physical reach and operational coordination across all 38 districts of Bihar.
+                      Dedicated doorstep and digital assistance across all 38 districts of Bihar with local relationship managers.
                     </p>
                   </div>
                 </div>
@@ -413,9 +413,9 @@ export default async function HomePage() {
       </section>
 
       {/* SECTION F – EMI CALCULATOR */}
-      <section className="py-16 sm:py-24 bg-slate-50 border-t border-slate-200" id="calculator">
+      <section className="py-12 sm:py-16 bg-slate-50 border-t border-slate-200" id="calculator">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-3 py-1 rounded-full">
               Financial Planning Tool
             </span>
@@ -432,7 +432,7 @@ export default async function HomePage() {
       </section>
 
       {/* SECTION G – LEAD CTA BANNER */}
-      <section className="py-16 bg-brand-950 text-white relative overflow-hidden">
+      <section className="py-12 sm:py-14 bg-brand-950 text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="bg-gradient-to-r from-brand-900 to-brand-800 rounded-3xl p-8 sm:p-12 border border-brand-700/60 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="max-w-2xl">
@@ -457,7 +457,7 @@ export default async function HomePage() {
                 href="/contact"
                 className="px-6 py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm text-center border border-white/20 transition-all"
               >
-                Contact Gaya Office
+                Contact Advisory Office
               </Link>
             </div>
           </div>
@@ -465,9 +465,9 @@ export default async function HomePage() {
       </section>
 
       {/* SECTION H – BUSINESS FINANCE RESOURCES (BLOG) */}
-      <section className="py-16 sm:py-24 bg-white" id="resources">
+      <section className="py-12 sm:py-16 bg-white" id="resources">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-3 py-1 rounded-full">
                 Knowledge & Insights
@@ -545,9 +545,9 @@ export default async function HomePage() {
       <TestimonialsSection testimonials={testimonials} />
 
       {/* SECTION J – FAQ */}
-      <section className="py-16 sm:py-24 bg-white" id="faq">
+      <section className="py-12 sm:py-16 bg-white" id="faq">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
+          <div className="text-center mb-8 sm:mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-3 py-1 rounded-full">
               Frequently Asked Questions
             </span>

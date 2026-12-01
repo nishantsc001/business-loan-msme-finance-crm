@@ -58,7 +58,7 @@ export function ProductPageTemplate({
   return (
     <div className="flex flex-col">
       {/* Product Hero */}
-      <section className="bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 text-white pt-12 pb-16 sm:pt-20 sm:pb-24 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 text-white pt-10 pb-12 sm:pt-16 sm:pb-20 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7">
@@ -147,9 +147,9 @@ export function ProductPageTemplate({
       </div>
 
       {/* Detailed Overview & Suitability */}
-      <section className="py-16 sm:py-20 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
             <div className="lg:col-span-2 space-y-6">
               <span className="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-3 py-1 rounded-full">
                 Product Details
@@ -164,7 +164,7 @@ export function ProductPageTemplate({
               </div>
 
               {/* Key Features */}
-              <div className="pt-6">
+              <div className="pt-4">
                 <h3 className="text-lg font-bold text-brand-900 mb-4">Key Advantages & Features:</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {features.map((feat, idx) => (
@@ -178,7 +178,7 @@ export function ProductPageTemplate({
             </div>
 
             {/* Suitability Box */}
-            <div className="bg-slate-50 rounded-3xl p-7 border border-slate-200 h-fit space-y-6">
+            <div className="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200 h-fit space-y-5">
               <div>
                 <h3 className="text-base font-bold text-brand-900 mb-2">Ideal For Business Types:</h3>
                 <p className="text-xs text-slate-500 mb-4">
@@ -197,7 +197,7 @@ export function ProductPageTemplate({
               <div className="p-4 bg-brand-900 text-white rounded-2xl text-xs space-y-2">
                 <span className="font-bold text-accent-400 block">DSA Facilitation Benefit:</span>
                 <p className="text-slate-300 leading-relaxed text-[11px]">
-                  Our local presence in Gaya and network across Bihar allows us to match your profile directly with credit officers who understand regional trade and manufacturing cycles.
+                  Our established Pan-Bihar network allows us to match your profile directly with credit underwriters who understand regional trade and manufacturing cycles.
                 </p>
               </div>
 
@@ -214,9 +214,9 @@ export function ProductPageTemplate({
       </section>
 
       {/* Indicative Eligibility & Required Documents */}
-      <section className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
+      <section className="py-12 sm:py-16 bg-slate-50 border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-3 py-1 rounded-full">
               Evaluation Criteria
             </span>
@@ -230,8 +230,8 @@ export function ProductPageTemplate({
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Eligibility Box */}
-            <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm">
-              <div className="flex items-center gap-2.5 mb-6 text-brand-900">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+              <div className="flex items-center gap-2.5 mb-5 text-brand-900">
                 <div className="w-9 h-9 rounded-xl bg-brand-50 flex items-center justify-center text-accent-600 font-bold">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
@@ -251,15 +251,15 @@ export function ProductPageTemplate({
             </div>
 
             {/* Documents Box */}
-            <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm">
-              <div className="flex items-center gap-2.5 mb-6 text-brand-900">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+              <div className="flex items-center gap-2.5 mb-5 text-brand-900">
                 <div className="w-9 h-9 rounded-xl bg-brand-50 flex items-center justify-center text-accent-600 font-bold">
                   <FileText className="w-5 h-5" />
                 </div>
                 <h3 className="text-lg font-bold">Standard Documentation Required</h3>
               </div>
 
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {requiredDocuments.map((docGroup, idx) => (
                   <div key={idx} className="space-y-1.5">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
@@ -279,9 +279,9 @@ export function ProductPageTemplate({
       </section>
 
       {/* Embedded EMI Calculator */}
-      <section className="py-16 sm:py-20 bg-white" id="calculator">
+      <section className="py-12 sm:py-16 bg-white" id="calculator">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-tight">
               Estimate Your Monthly EMI
             </h2>
@@ -294,9 +294,9 @@ export function ProductPageTemplate({
       </section>
 
       {/* FAQs */}
-      <section className="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
+      <section className="py-12 sm:py-16 bg-slate-50 border-t border-slate-200">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
+          <div className="text-center mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-tight">
               Frequently Asked Questions: {title}
             </h2>
@@ -306,13 +306,13 @@ export function ProductPageTemplate({
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-14 bg-brand-950 text-white text-center">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <section className="py-12 bg-brand-950 text-white text-center">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <h2 className="text-2xl sm:text-3xl font-bold">
             Ready to Explore {title} Options in Bihar?
           </h2>
           <p className="text-sm text-slate-300">
-            Submit your basic details online and our Gaya team will guide you through associated bank & NBFC options.
+            Submit your basic details online and our dedicated advisory team will guide you through associated bank & NBFC options.
           </p>
           <div className="pt-2">
             <Link

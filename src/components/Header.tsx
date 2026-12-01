@@ -57,7 +57,7 @@ export function Header() {
                 </span>
                 <span className="text-[10px] sm:text-[11px] font-medium text-slate-500 uppercase tracking-wider flex items-center gap-1 truncate">
                   <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-accent-600 shrink-0" />
-                  <span className="truncate">Gaya, Bihar • Business Finance DSA</span>
+                  <span className="truncate">Pan-Bihar Business Finance Facilitator (DSA)</span>
                 </span>
               </div>
             </Link>
@@ -255,7 +255,7 @@ export function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-3 text-sm font-semibold text-brand-900"
               >
-                About Our Gaya & Bihar Operations
+                About Our Pan-Bihar Operations
               </Link>
               <Link 
                 href="/blog" 
@@ -269,7 +269,7 @@ export function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-3 text-sm font-semibold text-brand-900"
               >
-                Contact & Gaya Office
+                Contact & Advisory Support
               </Link>
             </div>
 

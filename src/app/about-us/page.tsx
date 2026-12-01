@@ -24,11 +24,11 @@ export default function AboutUsPage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="bg-brand-950 text-white py-16 sm:py-24">
+      <section className="bg-brand-950 text-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-400 bg-accent-500/20 px-3 py-1 rounded-full border border-accent-500/30">
-              Gaya, Bihar Operations
+              Pan-Bihar Operations
             </span>
             <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
               Rooted in Bihar. Dedicated to Enterprise Growth.

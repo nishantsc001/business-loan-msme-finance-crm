@@ -26,7 +26,7 @@ export function TrustBadge({ variant = 'banner' }: { variant?: 'banner' | 'card'
           </span>
           <span className="hidden sm:inline text-slate-500">|</span>
           <span className="text-slate-200 font-medium text-[11px] sm:text-xs">
-            Gaya Headquarters • Serving All 38 Districts of Bihar
+            Pan-Bihar Operations • Covering All 38 Districts of Bihar
           </span>
         </div>
         <div className="flex items-center justify-center gap-2 sm:gap-4 text-slate-400 text-[10px] sm:text-[11px]">

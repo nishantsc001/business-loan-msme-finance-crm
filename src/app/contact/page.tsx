@@ -23,14 +23,14 @@ export default function ContactPage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="bg-brand-950 text-white py-14 sm:py-20">
+      <section className="bg-brand-950 text-white py-10 sm:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-400 bg-accent-500/20 px-3 py-1 rounded-full border border-accent-500/30">
               Get In Touch
             </span>
             <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-              Connect With Our Team in Gaya
+              Connect With Our Business Finance Team
             </h1>
             <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
               Have questions regarding business loan options, documentation criteria, or our Bihar-wide DSA services? Reach out directly to our loan specialists.
@@ -40,7 +40,7 @@ export default function ContactPage() {
       </section>
 
       {/* Main Grid */}
-      <section className="py-16 sm:py-24 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* Contact Details Column */}

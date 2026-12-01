@@ -235,9 +235,103 @@ export default function LeadsManagementPage() {
         </div>
       </div>
 
-      {/* Main Leads Table */}
+      {/* Main Leads List: Responsive Card View on Mobile, Full Data Table on Desktop */}
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* MOBILE CARD VIEW (< md) */}
+        <div className="md:hidden divide-y divide-slate-100">
+          {filteredLeads.length > 0 ? (
+            filteredLeads.map((lead) => (
+              <div key={lead.id} className="p-4 space-y-3 hover:bg-slate-50 transition-colors">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setActiveLead(lead)}
+                      className="font-mono font-bold text-brand-900 text-xs bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg"
+                    >
+                      {lead.id}
+                    </button>
+                    <span className="text-[11px] text-slate-400">
+                      {new Date(lead.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}
+                    </span>
+                  </div>
+                  <StatusBadge status={lead.status} />
+                </div>
+
+                <div>
+                  <h4 className="text-sm font-bold text-slate-900">{lead.fullName}</h4>
+                  <p className="text-xs text-slate-600 font-medium">{lead.businessName}</p>
+                  <div className="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-slate-400">
+                    <span>{lead.businessType}</span>
+                    <span>•</span>
+                    <span className="font-semibold text-slate-700">{lead.district}</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-1">
+                  <div>
+                    <span className="text-[10px] text-slate-400 block uppercase font-bold">Facility / Amount</span>
+                    <span className="text-sm font-extrabold text-brand-900">₹{lead.requiredAmountLakhs} Lakh</span>
+                    <span className="text-[11px] text-slate-500 block capitalize">
+                      {lead.loanProduct.replace(/_/g, ' ')}
+                    </span>
+                  </div>
+
+                  <div className="text-right">
+                    <span className="text-[10px] text-slate-400 block uppercase font-bold">Assigned</span>
+                    <span className="text-xs text-slate-700 font-medium">
+                      {lead.assignedEmployeeName || <span className="italic text-slate-400">Unassigned</span>}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Mobile Quick Action Buttons */}
+                <div className="pt-2 border-t border-slate-100 grid grid-cols-3 gap-2">
+                  <a
+                    href={`tel:${lead.mobile}`}
+                    className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-brand-900 text-xs font-semibold"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-accent-600" />
+                    <span>Call</span>
+                  </a>
+
+                  {lead.consentContact ? (
+                    <a
+                      href={`https://wa.me/91${lead.mobile}?text=${encodeURIComponent(`Hello ${lead.fullName}, Pragati Business Finance regarding your business loan enquiry ${lead.id}.`)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>WhatsApp</span>
+                    </a>
+                  ) : (
+                    <button
+                      disabled
+                      className="flex items-center justify-center gap-1 py-2 px-3 rounded-xl bg-slate-50 text-slate-400 text-xs opacity-60 cursor-not-allowed"
+                    >
+                      <span>No WA</span>
+                    </button>
+                  )}
+
+                  <button
+                    onClick={() => setActiveLead(lead)}
+                    className="flex items-center justify-center gap-1 py-2 px-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold shadow-sm"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>View File</span>
+                  </button>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="py-12 text-center text-slate-400 text-xs">
+              No business loan leads match your current filter criteria.
+            </div>
+          )}
+        </div>
+
+        {/* DESKTOP TABLE VIEW (hidden on md and down) */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-100">
               <tr>
@@ -324,7 +418,7 @@ export default function LeadsManagementPage() {
                         </a>
                         {lead.consentContact && (
                           <a
-                            href={`https://wa.me/91${lead.mobile}?text=${encodeURIComponent(`Hello ${lead.fullName}, Pragati Business Finance (Gaya) regarding your enquiry ${lead.id}.`)}`}
+                            href={`https://wa.me/91${lead.mobile}?text=${encodeURIComponent(`Hello ${lead.fullName}, Pragati Business Finance regarding your business loan enquiry ${lead.id}.`)}`}
                             target="_blank"
                             rel="noreferrer"
                             className="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition-colors"
@@ -340,7 +434,7 @@ export default function LeadsManagementPage() {
               ) : (
                 <tr>
                   <td colSpan={10} className="py-12 text-center text-slate-400">
-                    No leads found matching your active filters.
+                    No business loan leads match your current filter criteria.
                   </td>
                 </tr>
               )}

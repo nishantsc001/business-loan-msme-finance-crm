@@ -46,7 +46,7 @@ export default async function AdminDashboardOverview() {
       <div className="bg-brand-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
           <span className="text-xs font-bold text-accent-400 uppercase tracking-wider block mb-1">
-            Gaya Operations Executive Center
+            Pan-Bihar Operations Executive Center
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
             Bihar Business Finance & MSME Pipeline

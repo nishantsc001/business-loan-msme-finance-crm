@@ -53,7 +53,7 @@ export const LOAN_PRODUCTS = [
     slug: "unsecured-business-loan",
     title: "Unsecured Business Loan",
     badge: "No Collateral Required",
-    image: "https://images.unsplash.com/photo-1556742049-0a67e5572293?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=800&q=80",
     shortDescription: "Fast working capital and growth financing without pledging property or real estate collateral, subject to lender eligibility.",
     minAmount: "₹10 Lakh",
     maxAmount: "₹50 Lakh",

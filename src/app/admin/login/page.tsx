@@ -50,7 +50,7 @@ export default function AdminLoginPage() {
           Pragati Business Finance
         </h2>
         <p className="text-xs text-slate-500 mt-1 font-medium">
-          DSA Lead Management & CRM Portal • Gaya HQ
+          DSA Lead Management & CRM Portal • Pan-Bihar Operations
         </p>
       </div>
 

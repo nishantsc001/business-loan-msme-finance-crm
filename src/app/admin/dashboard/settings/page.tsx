@@ -85,7 +85,7 @@ export default function SystemSettingsPage() {
         <div>
           <h2 className="text-2xl font-black text-brand-900 tracking-tight">System & Integration Settings</h2>
           <p className="text-xs text-slate-500 mt-1">
-            Configure external messaging APIs, marketing pixels, and statutory business identity for Gaya operations.
+            Configure external messaging APIs, marketing pixels, and statutory business identity for Pan-Bihar operations.
           </p>
         </div>
 

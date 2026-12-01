@@ -20,7 +20,7 @@ export default function UnsecuredBusinessLoanPage() {
       tenureRange="12 to 48 Months"
       processingTime="3 to 5 Working Days"
       productTypeParam="unsecured_business_loan"
-      image="https://images.unsplash.com/photo-1556742049-0a67e5572293?auto=format&fit=crop&w=800&q=80"
+      image="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=800&q=80"
       productExplanation={[
         "An unsecured business loan is an ideal capital facility for fast-moving traders, retailers, and distributors who do not wish to or cannot mortgage property collateral. Instead of asset backing, institutional underwriters evaluate the consistency of your monthly current account bank credits, your GST return velocity, and your bureau credit history.",
         "Through our DSA partnerships with leading private banks and top-tier NBFCs in Bihar, we help business owners present clean, structured credit files that accelerate institutional sanction without cumbersome physical asset valuations."
