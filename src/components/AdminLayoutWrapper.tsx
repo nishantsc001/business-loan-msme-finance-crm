@@ -245,9 +245,9 @@ export function AdminLayoutWrapper({ children }: { children: React.ReactNode }) 
         </header>
 
         {/* Content Body */}
-        <main className="p-3.5 sm:p-6 lg:p-8 flex-1 max-w-full">
+        <div className="p-3.5 sm:p-6 lg:p-8 flex-1 max-w-full">
           {children}
-        </main>
+        </div>
       </div>
 
       {/* 4. MOBILE BOTTOM TAB BAR (Quick Access for Phones) */}

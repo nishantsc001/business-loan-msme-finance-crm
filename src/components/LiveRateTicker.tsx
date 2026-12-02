@@ -200,7 +200,7 @@ export function LiveRateTicker() {
       <Link
         key={`${prefix}-${item.id}`}
         href="/apply"
-        className="inline-flex items-center gap-2 px-4 hover:text-accent-400 transition-colors whitespace-nowrap group shrink-0"
+        className="inline-flex items-center gap-2 px-4 hover:text-accent-400 transition-colors whitespace-nowrap group shrink-0 relative z-10 cursor-pointer"
       >
         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${item.badgeColor || 'bg-slate-800 text-slate-200 border border-slate-700'}`}>
           {isHi ? item.badgeHi : item.badge}

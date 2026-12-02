@@ -19,15 +19,19 @@ export default function LendingPartnersPage() {
   const [partners, setPartners] = useState<LendingPartner[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   // Form State
   const [name, setName] = useState('');
   const [category, setCategory] = useState<'psu_bank' | 'private_bank' | 'nbfc' | 'fintech'>('psu_bank');
   const [minAmount, setMinAmount] = useState(10);
-  const [maxAmount, setMaxAmount] = useState(50);
+  const [maxAmount, setMaxAmount] = useState(100);
   const [rateRange, setRateRange] = useState('11.5% - 16.5% p.a.');
   const [minVintage, setMinVintage] = useState(2);
   const [minTurnover, setMinTurnover] = useState(40);
+  const [productsOffered, setProductsOffered] = useState<string[]>(['unsecured_business_loan', 'msme_loan']);
   const [spocName, setSpocName] = useState('');
   const [spocContact, setSpocContact] = useState('');
   const [spocEmail, setSpocEmail] = useState('');
@@ -37,9 +41,9 @@ export default function LendingPartnersPage() {
   const fetchPartners = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/admin/partners');
+      const res = await fetch('/api/admin/partners', { cache: 'no-store' });
       const data = await res.json();
-      if (data.partners) setPartners(data.partners);
+      if (res.ok && data.partners) setPartners(data.partners);
     } catch (err) {
       console.error(err);
     } finally {
@@ -51,41 +55,105 @@ export default function LendingPartnersPage() {
     fetchPartners();
   }, []);
 
+  const resetForm = () => {
+    setName('');
+    setCategory('psu_bank');
+    setMinAmount(10);
+    setMaxAmount(100);
+    setRateRange('11.5% - 16.5% p.a.');
+    setMinVintage(2);
+    setMinTurnover(40);
+    setProductsOffered(['unsecured_business_loan', 'msme_loan']);
+    setSpocName('');
+    setSpocContact('');
+    setSpocEmail('');
+    setDsaCode('');
+    setNotes('');
+    setErrorMsg('');
+  };
+
+  const toggleProduct = (productKey: string) => {
+    setProductsOffered(prev =>
+      prev.includes(productKey)
+        ? prev.length > 1
+          ? prev.filter(p => p !== productKey)
+          : prev
+        : [...prev, productKey]
+    );
+  };
+
   const handleCreatePartner = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg('');
+
+    const cleanName = name.trim();
+    if (!cleanName) {
+      setErrorMsg('Please enter the Bank or NBFC name.');
+      return;
+    }
+
+    if (Number(maxAmount) < Number(minAmount)) {
+      setErrorMsg('Maximum loan amount cannot be less than minimum loan amount.');
+      return;
+    }
+
+    setSubmitting(true);
     try {
       const res = await fetch('/api/admin/partners', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name,
+          name: cleanName,
           category,
-          productsOffered: ['unsecured_business_loan', 'msme_loan'],
-          minLoanAmountLakhs: Number(minAmount),
-          maxLoanAmountLakhs: Number(maxAmount),
-          indicativeInterestRateRange: rateRange,
-          indicativeMinVintageYears: Number(minVintage),
-          indicativeMinTurnoverLakhs: Number(minTurnover),
+          productsOffered,
+          minLoanAmountLakhs: Number(minAmount) || 10,
+          maxLoanAmountLakhs: Number(maxAmount) || 100,
+          indicativeInterestRateRange: rateRange.trim() || '11.5% - 16.5% p.a.',
+          indicativeMinVintageYears: Number(minVintage) || 2,
+          indicativeMinTurnoverLakhs: Number(minTurnover) || 40,
           biharDistrictsCovered: ['All'],
-          dsaCodeOrRef: dsaCode,
+          dsaCodeOrRef: dsaCode.trim(),
           relationshipStatus: 'active',
-          spocName,
-          spocContact,
-          spocEmail,
-          internalNotes: notes
+          spocName: spocName.trim(),
+          spocContact: spocContact.trim(),
+          spocEmail: spocEmail.trim(),
+          internalNotes: notes.trim()
         })
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(data.error || `Failed to save partner (HTTP ${res.status}).`);
+        return;
+      }
       if (data.partner) {
         setPartners(prev => [data.partner, ...prev]);
         setShowModal(false);
-        setName('');
-        setSpocName('');
-        setSpocContact('');
-        setSpocEmail('');
+        resetForm();
+      } else {
+        setErrorMsg('Unexpected response from server while saving partner.');
       }
     } catch (err) {
       console.error(err);
+      setErrorMsg('Network error while saving lending partner. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDeletePartner = async (id: string, partnerName: string) => {
+    if (!confirm(`Remove "${partnerName}" from lending partners?`)) return;
+    setDeletingId(id);
+    try {
+      const res = await fetch(`/api/admin/partners?id=${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+      });
+      if (res.ok) {
+        setPartners(prev => prev.filter(p => p.id !== id));
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -164,12 +232,21 @@ export default function LendingPartnersPage() {
                 )}
                 <div className="pt-2 border-t border-slate-100 space-y-1">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Branch Contact (SPOC):</span>
-                  <p className="font-bold text-slate-800">{lp.spocName}</p>
-                  <div className="flex items-center gap-3 text-[11px] text-slate-500">
-                    <a href={`tel:${lp.spocContact}`} className="hover:text-accent-600 flex items-center gap-1">
-                      <Phone className="w-3 h-3" /> {lp.spocContact}
-                    </a>
-                  </div>
+                  <p className="font-bold text-slate-800">{lp.spocName || 'Not assigned'}</p>
+                  {(lp.spocContact || lp.spocEmail) && (
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+                      {lp.spocContact && (
+                        <a href={`tel:${lp.spocContact}`} className="hover:text-accent-600 flex items-center gap-1">
+                          <Phone className="w-3 h-3" /> {lp.spocContact}
+                        </a>
+                      )}
+                      {lp.spocEmail && (
+                        <a href={`mailto:${lp.spocEmail}`} className="hover:text-accent-600">
+                          {lp.spocEmail}
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -182,7 +259,17 @@ export default function LendingPartnersPage() {
 
             <div className="pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
               <span>Coverage: Bihar Statewide</span>
-              <span className="text-accent-700 font-semibold">Active Pipeline</span>
+              <div className="flex items-center gap-3">
+                <span className="text-accent-700 font-semibold">Active Pipeline</span>
+                <button
+                  type="button"
+                  onClick={() => handleDeletePartner(lp.id, lp.name)}
+                  disabled={deletingId === lp.id}
+                  className="text-red-500 hover:text-red-700 font-semibold disabled:opacity-50"
+                >
+                  {deletingId === lp.id ? 'Removing...' : 'Remove'}
+                </button>
+              </div>
             </div>
           </div>
         ))}
@@ -194,10 +281,16 @@ export default function LendingPartnersPage() {
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="font-bold text-brand-900 text-base">Register Associated Lending Partner</h3>
-              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button type="button" onClick={() => { setShowModal(false); setErrorMsg(''); }} className="text-slate-400 hover:text-slate-600">
                 <X className="w-5 h-5" />
               </button>
             </div>
+
+            {errorMsg && (
+              <div className="mb-3 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+                {errorMsg}
+              </div>
+            )}
 
             <form onSubmit={handleCreatePartner} className="space-y-3 text-xs">
               <div>
@@ -236,6 +329,35 @@ export default function LendingPartnersPage() {
                     onChange={(e) => setDsaCode(e.target.value)}
                     className="w-full p-2.5 rounded-xl border border-slate-200"
                   />
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-bold text-slate-700 mb-1">Products Offered</label>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { key: 'unsecured_business_loan', label: 'Unsecured Loan' },
+                    { key: 'secured_business_loan', label: 'Secured Business' },
+                    { key: 'msme_loan', label: 'MSME Finance' },
+                    { key: 'loan_against_property', label: 'LAP (Property)' },
+                  ].map((item) => (
+                    <label
+                      key={item.key}
+                      className={`flex items-center gap-2 p-2 rounded-xl border cursor-pointer transition-colors ${
+                        productsOffered.includes(item.key)
+                          ? 'border-accent-500 bg-accent-50/50 text-brand-900 font-semibold'
+                          : 'border-slate-200 text-slate-600'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={productsOffered.includes(item.key)}
+                        onChange={() => toggleProduct(item.key)}
+                        className="accent-accent-600"
+                      />
+                      <span>{item.label}</span>
+                    </label>
+                  ))}
                 </div>
               </div>
 
@@ -338,9 +460,10 @@ export default function LendingPartnersPage() {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl bg-accent-600 hover:bg-accent-700 text-white font-bold transition-colors shadow-md"
+                  disabled={submitting}
+                  className="w-full py-3 rounded-xl bg-accent-600 hover:bg-accent-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold transition-colors shadow-md"
                 >
-                  Save Partner Configuration
+                  {submitting ? 'Saving Partner...' : 'Save Partner Configuration'}
                 </button>
               </div>
             </form>

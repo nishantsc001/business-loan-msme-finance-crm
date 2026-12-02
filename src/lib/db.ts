@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import os from 'os';
 import { 
   Lead, 
   Employee, 
@@ -37,14 +38,18 @@ interface DatabaseSchema {
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
+const TMP_DB_FILE = path.join(os.tmpdir(), 'pragati-business-loan-db.json');
 
-function ensureInitialized(): DatabaseSchema {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
+declare global {
+  // eslint-disable-next-line no-var
+  var __PRAGATI_DB_CACHE__: DatabaseSchema | undefined;
+  // eslint-disable-next-line no-var
+  var __PRAGATI_USE_TMP_DB__: boolean | undefined;
+}
 
-  if (!fs.existsSync(DB_FILE)) {
-    const initialDb: DatabaseSchema = {
+function createDefaultDb(): DatabaseSchema {
+  return JSON.parse(
+    JSON.stringify({
       leads: INITIAL_LEADS,
       employees: INITIAL_EMPLOYEES,
       partners: INITIAL_PARTNERS,
@@ -56,43 +61,107 @@ function ensureInitialized(): DatabaseSchema {
         leadNextNumber: 106,
         followupNextNumber: 5,
         docNextNumber: 103,
+      },
+    })
+  ) as DatabaseSchema;
+}
+
+function writeAtomic(targetFile: string, content: string): void {
+  const dir = path.dirname(targetFile);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  const tempPath = path.join(dir, `.db.tmp.${Date.now()}.${Math.random().toString(36).slice(2, 7)}`);
+  fs.writeFileSync(tempPath, content, 'utf-8');
+  try {
+    fs.renameSync(tempPath, targetFile);
+  } catch {
+    fs.writeFileSync(targetFile, content, 'utf-8');
+    try {
+      if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath);
+    } catch {
+      // ignore temp cleanup error
+    }
+  }
+}
+
+function ensureInitialized(): DatabaseSchema {
+  if (globalThis.__PRAGATI_USE_TMP_DB__ && globalThis.__PRAGATI_DB_CACHE__) {
+    return globalThis.__PRAGATI_DB_CACHE__;
+  }
+
+  if (globalThis.__PRAGATI_USE_TMP_DB__) {
+    for (const candidate of [TMP_DB_FILE, DB_FILE]) {
+      try {
+        if (fs.existsSync(candidate)) {
+          const parsed = JSON.parse(fs.readFileSync(candidate, 'utf-8')) as DatabaseSchema;
+          globalThis.__PRAGATI_DB_CACHE__ = parsed;
+          return parsed;
+        }
+      } catch {
+        // try next candidate
       }
-    };
-    fs.writeFileSync(DB_FILE, JSON.stringify(initialDb, null, 2), 'utf-8');
-    return initialDb;
+    }
+    const fresh = createDefaultDb();
+    globalThis.__PRAGATI_DB_CACHE__ = fresh;
+    return fresh;
   }
 
   try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+
+    if (!fs.existsSync(DB_FILE)) {
+      const initialDb = createDefaultDb();
+      writeAtomic(DB_FILE, JSON.stringify(initialDb, null, 2));
+      globalThis.__PRAGATI_DB_CACHE__ = initialDb;
+      return initialDb;
+    }
+
     const raw = fs.readFileSync(DB_FILE, 'utf-8');
-    return JSON.parse(raw) as DatabaseSchema;
+    const parsed = JSON.parse(raw) as DatabaseSchema;
+    globalThis.__PRAGATI_DB_CACHE__ = parsed;
+    return parsed;
   } catch (error) {
-    console.error('Error reading db.json, creating fallback', error);
-    const fallback: DatabaseSchema = {
-      leads: INITIAL_LEADS,
-      employees: INITIAL_EMPLOYEES,
-      partners: INITIAL_PARTNERS,
-      followups: INITIAL_FOLLOWUPS,
-      blogs: INITIAL_BLOG_POSTS,
-      testimonials: INITIAL_TESTIMONIALS,
-      settings: INITIAL_SETTINGS,
-      counter: {
-        leadNextNumber: 106,
-        followupNextNumber: 5,
-        docNextNumber: 103,
+    console.error('Primary DB read/init fallback triggered:', error);
+    globalThis.__PRAGATI_USE_TMP_DB__ = true;
+    for (const candidate of [TMP_DB_FILE, DB_FILE]) {
+      try {
+        if (fs.existsSync(candidate)) {
+          const parsed = JSON.parse(fs.readFileSync(candidate, 'utf-8')) as DatabaseSchema;
+          globalThis.__PRAGATI_DB_CACHE__ = parsed;
+          return parsed;
+        }
+      } catch {
+        // try next candidate
       }
-    };
-    fs.writeFileSync(DB_FILE, JSON.stringify(fallback, null, 2), 'utf-8');
+    }
+    const fallback = createDefaultDb();
+    globalThis.__PRAGATI_DB_CACHE__ = fallback;
     return fallback;
   }
 }
 
 function saveDb(data: DatabaseSchema): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  globalThis.__PRAGATI_DB_CACHE__ = data;
+  const serialized = JSON.stringify(data, null, 2);
+
+  if (!globalThis.__PRAGATI_USE_TMP_DB__) {
+    try {
+      writeAtomic(DB_FILE, serialized);
+      return;
+    } catch (error) {
+      console.warn('Primary DB path not writable, switching to tmp storage:', error);
+      globalThis.__PRAGATI_USE_TMP_DB__ = true;
+    }
   }
-  const tempPath = path.join(DATA_DIR, `db.tmp.${Date.now()}`);
-  fs.writeFileSync(tempPath, JSON.stringify(data, null, 2), 'utf-8');
-  fs.renameSync(tempPath, DB_FILE);
+
+  try {
+    writeAtomic(TMP_DB_FILE, serialized);
+  } catch (tmpError) {
+    console.warn('Tmp DB path write failed, retaining in-memory DB state:', tmpError);
+  }
 }
 
 // ============ LEADS REPOSITORY ============
@@ -273,12 +342,23 @@ export async function savePartner(partner: LendingPartner): Promise<LendingPartn
   const db = ensureInitialized();
   const index = db.partners.findIndex(p => p.id === partner.id);
   if (index === -1) {
-    db.partners.push(partner);
+    db.partners.unshift(partner);
   } else {
     db.partners[index] = partner;
   }
   saveDb(db);
   return partner;
+}
+
+export async function deletePartner(id: string): Promise<boolean> {
+  const db = ensureInitialized();
+  const initialLength = db.partners.length;
+  db.partners = db.partners.filter(p => p.id !== id);
+  if (db.partners.length !== initialLength) {
+    saveDb(db);
+    return true;
+  }
+  return false;
 }
 
 // ============ EMPLOYEES REPOSITORY ============

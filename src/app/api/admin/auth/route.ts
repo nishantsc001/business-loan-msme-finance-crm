@@ -53,11 +53,16 @@ export async function POST(req: NextRequest) {
       }
     });
 
+    const forwardedProto = req.headers.get('x-forwarded-proto');
+    const isHttps = forwardedProto
+      ? forwardedProto.split(',')[0].trim() === 'https'
+      : req.nextUrl.protocol === 'https:';
+
     response.cookies.set({
       name: 'pragati_admin_session',
       value: sessionToken,
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: isHttps,
       sameSite: 'lax',
       path: '/',
       maxAge: 60 * 60 * 24 * 7 // 7 days
