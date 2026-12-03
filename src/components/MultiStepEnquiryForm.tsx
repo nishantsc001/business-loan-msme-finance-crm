@@ -213,8 +213,8 @@ export function MultiStepEnquiryForm() {
   return (
     <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden max-w-3xl mx-auto">
       {/* Progress Header */}
-      <div className="bg-brand-950 text-white p-6 sm:p-8">
-        <div className="flex items-center justify-between mb-4">
+      <div className="bg-brand-950 text-white p-5 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <span className="text-xs font-bold text-accent-400 uppercase tracking-wider">
             {isHi ? `चरण ${currentStep} / 5` : `Step ${currentStep} of 5`}
           </span>

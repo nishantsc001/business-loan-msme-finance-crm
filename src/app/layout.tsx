@@ -1,9 +1,31 @@
 import type { Metadata } from 'next';
+import { Plus_Jakarta_Sans, Noto_Sans_Devanagari, Mukta } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { LanguageProvider } from '@/components/LanguageContext';
 import { COMPANY_CONFIG } from '@/lib/config';
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const notoSansDevanagari = Noto_Sans_Devanagari({
+  subsets: ['devanagari', 'latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-hindi',
+  display: 'swap',
+});
+
+const mukta = Mukta({
+  subsets: ['devanagari', 'latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-hindi-display',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: `${COMPANY_CONFIG.name} | Business Loans & MSME Finance in Bihar (₹10L - ₹1 Crore)`,
@@ -38,7 +60,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${plusJakartaSans.variable} ${notoSansDevanagari.variable} ${mukta.variable} scroll-smooth`}
+    >
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-accent-500 selection:text-white">
         <LanguageProvider>
           <Header />

@@ -148,7 +148,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={toggleLang}
-                className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-2 sm:py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-brand-900 font-bold text-[11px] sm:text-xs transition-all active:scale-95 shrink-0"
+                className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 min-h-[40px] sm:min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-brand-900 font-bold text-xs transition-all active:scale-95 shrink-0"
                 title={isHi ? 'Switch to English' : 'हिन्दी में देखें'}
                 aria-label="Toggle language between English and Hindi"
               >
@@ -159,18 +159,18 @@ export function Header() {
               {/* Primary Apply Button */}
               <Link
                 href="/apply"
-                className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-accent-600 hover:bg-accent-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-accent-600/20 transition-all hover:shadow-lg active:scale-95"
+                className="inline-flex items-center justify-center gap-1 px-3 sm:px-4 min-h-[40px] sm:min-h-[42px] rounded-xl bg-accent-600 hover:bg-accent-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-accent-600/20 transition-all hover:shadow-lg active:scale-95 shrink-0"
               >
                 <span className="sm:hidden">{isHi ? 'आवेदन' : 'Apply'}</span>
                 <span className="hidden sm:inline">{isHi ? 'लोन आवेदन करें' : 'Apply for Loan'}</span>
-                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               </Link>
 
               {/* Clean Menu Toggle Button (Visible on ALL devices) */}
               <button
                 type="button"
                 onClick={() => setMenuOpen(!menuOpen)}
-                className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border font-bold text-xs transition-all shadow-sm active:scale-95 ${
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 min-h-[40px] sm:min-h-[42px] rounded-xl border font-bold text-xs transition-all shadow-sm active:scale-95 shrink-0 ${
                   menuOpen 
                     ? 'bg-brand-900 text-white border-brand-900 ring-2 ring-brand-900/20' 
                     : 'bg-white hover:bg-slate-50 text-brand-900 border-slate-200 hover:border-slate-300'

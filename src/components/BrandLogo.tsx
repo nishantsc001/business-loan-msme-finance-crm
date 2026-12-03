@@ -84,10 +84,10 @@ export function BrandLogo({ theme = 'light', compact = false, subtitle }: BrandL
       </div>
 
       {/* Stacked Two-Tone Text Matching Reference Image */}
-      <div className="flex flex-col min-w-0 leading-none">
+      <div className={`flex flex-col min-w-0 ${isHi ? 'leading-snug py-0.5 font-hindi-display' : 'leading-none'}`}>
         <span
           className={`${
-            compact ? 'text-base sm:text-lg' : 'text-lg sm:text-2xl'
+            compact ? 'text-base sm:text-lg' : isHi ? 'text-[17px] sm:text-2xl' : 'text-lg sm:text-2xl'
           } font-extrabold tracking-tight truncate ${
             isDark ? 'text-white' : 'text-[#003D7A]'
           }`}
@@ -97,8 +97,8 @@ export function BrandLogo({ theme = 'light', compact = false, subtitle }: BrandL
 
         <span
           className={`${
-            compact ? 'text-[11px] sm:text-xs' : 'text-xs sm:text-[14px]'
-          } font-bold tracking-tight truncate mt-0.5 ${
+            compact ? 'text-[11px] sm:text-xs' : isHi ? 'text-[11.5px] sm:text-[15px]' : 'text-xs sm:text-[14px]'
+          } font-bold tracking-tight truncate ${isHi ? 'leading-snug' : 'mt-0.5'} ${
             isDark ? 'text-emerald-400' : 'text-[#0B7D48]'
           }`}
         >
@@ -107,11 +107,16 @@ export function BrandLogo({ theme = 'light', compact = false, subtitle }: BrandL
 
         {!compact && (
           <span
-            className={`text-[9px] sm:text-[10.5px] font-semibold tracking-wide truncate mt-0.5 ${
+            className={`text-[9.5px] sm:text-[10.5px] font-semibold tracking-wide truncate ${isHi ? 'leading-snug' : 'mt-0.5'} ${
               isDark ? 'text-slate-300' : 'text-[#003D7A]/90'
             }`}
           >
-            {subtitle || (isHi ? 'बिहार, भारत • पैन-बिहार DSA' : 'Bihar, India • Pan-Bihar DSA')}
+            {subtitle || (
+              <>
+                <span className="sm:hidden">{isHi ? 'बिहार • DSA सेवा' : 'Bihar • DSA'}</span>
+                <span className="hidden sm:inline">{isHi ? 'बिहार, भारत • पैन-बिहार DSA' : 'Bihar, India • Pan-Bihar DSA'}</span>
+              </>
+            )}
           </span>
         )}
       </div>

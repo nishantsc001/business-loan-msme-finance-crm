@@ -124,7 +124,13 @@ export function HomeClient({ blogs, testimonials }: { blogs: BlogPost[]; testimo
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight sm:leading-tight">
+              <h1
+                className={`font-extrabold text-white ${
+                  isHi
+                    ? 'font-hindi-display text-[28px] sm:text-5xl lg:text-[54px] leading-[1.3] sm:leading-[1.24]'
+                    : 'text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight sm:leading-tight'
+                }`}
+              >
                 {isHi
                   ? 'बिज़नेस फंडिंग जो आपके व्यापार को आगे बढ़ाए'
                   : 'Business Funding That Moves Your Business Forward'}
@@ -494,29 +500,29 @@ export function HomeClient({ blogs, testimonials }: { blogs: BlogPost[]; testimo
 
               <div className="p-6 sm:p-8 pt-4 space-y-4">
                 <div className="space-y-3 text-xs text-slate-300">
-                  <div className="flex justify-between py-2 border-b border-brand-800/60">
-                    <span className="text-slate-400">{isHi ? 'कार्य क्षेत्र' : 'Coverage'}</span>
-                    <span className="font-semibold text-white">{isHi ? 'बिहार के सभी 38 जिले' : 'All 38 Districts of Bihar'}</span>
+                  <div className="flex justify-between items-baseline gap-3 py-2 border-b border-brand-800/60">
+                    <span className="text-slate-400 shrink-0">{isHi ? 'कार्य क्षेत्र' : 'Coverage'}</span>
+                    <span className="font-semibold text-white text-right">{isHi ? 'बिहार के सभी 38 जिले' : 'All 38 Districts of Bihar'}</span>
                   </div>
-                  <div className="flex justify-between py-2 border-b border-brand-800/60">
-                    <span className="text-slate-400">{isHi ? 'संपर्क अधिकारी' : 'Principal Director'}</span>
-                    <span className="font-semibold text-white">Gopikant Jha</span>
+                  <div className="flex justify-between items-baseline gap-3 py-2 border-b border-brand-800/60">
+                    <span className="text-slate-400 shrink-0">{isHi ? 'संपर्क अधिकारी' : 'Principal Director'}</span>
+                    <span className="font-semibold text-white text-right">Gopikant Jha</span>
                   </div>
-                  <div className="flex justify-between py-2 border-b border-brand-800/60">
-                    <span className="text-slate-400">{isHi ? 'लोन सीमा' : 'Facility Range'}</span>
-                    <span className="font-semibold text-accent-400 font-bold">
+                  <div className="flex justify-between items-baseline gap-3 py-2 border-b border-brand-800/60">
+                    <span className="text-slate-400 shrink-0">{isHi ? 'लोन सीमा' : 'Facility Range'}</span>
+                    <span className="font-semibold text-accent-400 font-bold text-right">
                       {isHi ? '₹10 लाख से ₹1 करोड़' : '₹10 Lakh to ₹1 Crore'}
                     </span>
                   </div>
-                  <div className="flex justify-between py-2 border-b border-brand-800/60">
-                    <span className="text-slate-400">{isHi ? 'प्रमुख उद्योग' : 'Key Business Clusters'}</span>
-                    <span className="font-semibold text-white">
+                  <div className="flex justify-between items-baseline gap-3 py-2 border-b border-brand-800/60">
+                    <span className="text-slate-400 shrink-0">{isHi ? 'प्रमुख उद्योग' : 'Key Business Clusters'}</span>
+                    <span className="font-semibold text-white text-right">
                       {isHi ? 'राइस मिल, एग्रो, थोक व FMCG' : 'Rice Mills, Agro, Wholesale, FMCG'}
                     </span>
                   </div>
-                  <div className="flex justify-between py-2">
-                    <span className="text-slate-400">{isHi ? 'मॉडल' : 'Institutional Model'}</span>
-                    <span className="font-semibold text-white">
+                  <div className="flex justify-between items-baseline gap-3 py-2">
+                    <span className="text-slate-400 shrink-0">{isHi ? 'मॉडल' : 'Institutional Model'}</span>
+                    <span className="font-semibold text-white text-right">
                       {isHi ? 'अधिकृत मल्टी-लेंडर DSA' : 'Authorized Multi-Lender DSA'}
                     </span>
                   </div>

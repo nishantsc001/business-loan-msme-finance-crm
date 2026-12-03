@@ -7,6 +7,9 @@ module.exports = {
   ],
   theme: {
     extend: {
+      screens: {
+        xs: '400px',
+      },
       colors: {
         brand: {
           50: '#f0f5fa',
@@ -35,7 +38,9 @@ module.exports = {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['var(--font-sans)', 'var(--font-hindi)', 'system-ui', '-apple-system', 'sans-serif'],
+        hindi: ['var(--font-hindi)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
+        'hindi-display': ['var(--font-hindi-display)', 'var(--font-hindi)', 'var(--font-sans)', 'sans-serif'],
       }
     },
   },
